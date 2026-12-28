@@ -41,9 +41,9 @@ If neither file exists: Continue to Step 2 (Initialize).
 
 ```bash
 node ~/.config/opencode/skills/codemap/scripts/codemap.mjs init \
-  --root ./ \
-  --include "src/**/*.ts" \
-  --exclude "**/*.test.ts" --exclude "dist/**" --exclude "node_modules/**"
+	--root ./ \
+	--include "src/**/*.ts" \
+	--exclude "**/*.test.ts" --exclude "dist/**" --exclude "node_modules/**"
 ```
 
 This creates:
@@ -59,7 +59,7 @@ This creates:
 
 ```bash
 node ~/.config/opencode/skills/codemap/scripts/codemap.mjs changes \
-  --root ./
+	--root ./
 ```
 
 2. **Review the output** - It shows:
@@ -73,7 +73,7 @@ node ~/.config/opencode/skills/codemap/scripts/codemap.mjs changes \
 
 ```bash
 node ~/.config/opencode/skills/codemap/scripts/codemap.mjs update \
-  --root ./
+	--root ./
 ```
 
 ### Step 4: Finalize Repository Atlas (Root Codemap)

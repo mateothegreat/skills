@@ -131,7 +131,7 @@ Score each identified threat to prioritize remediation:
 
 Map where untrusted data enters your Go application:
 
-```
+```text
                         ┌─────────────────────────────────────┐
                         │           TRUST BOUNDARY             │
                         │                                      │

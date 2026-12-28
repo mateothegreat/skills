@@ -71,7 +71,7 @@ The versions in the examples below are reference versions that may be outdated. 
 
 Adapt the Go version matrix to match `go.mod`:
 
-```
+```text
 go 1.23   → matrix: ["1.23", "1.24", "1.25", "1.26", "1.27", "stable"]
 go 1.24   → matrix: ["1.24", "1.25", "1.26", "1.27", "stable"]
 go 1.25   → matrix: ["1.25", "1.26", "1.27", "stable"]

@@ -1,15 +1,22 @@
 # HTML foundations
+
 Read this file for every HTML visualization. It implements the constitution in `SKILL.md`.
+
 ## Composition mechanics
+
 - Keep the root transparent and unframed unless the UI mockup carveout applies.
 - Do not add item counts, source metadata, or branch and build captions unless they affect a user decision.
+
 ## Design posture
+
 - Make the visualization feel native to the host instead of embedded from another product.
 - Artwork follows `references/art.md` for posture and color instead of this section.
 - Never put a colored one-sided border on a rounded surface. Use spacing, a divider, or one complete neutral border.
 - A sequential color scale or physical-property gradient is valid only when it encodes data or mechanism.
 - Friendly character belongs in concise copy and useful interaction, not extra chrome.
+
 ## Layout
+
 - Use one root `.vis-section-stack` for the major regions unless the UI mockup carveout applies.
 - Use `.vis-column` for ordered elements inside one region.
 - Use `.vis-row` for compact related values or actions that can wrap.
@@ -25,12 +32,16 @@ Read this file for every HTML visualization. It implements the constitution in `
 - Use `.vis-table-responsive` only when table columns cannot fit after reasonable wrapping.
 - Size every chart SVG from its actual container through the host chart API in `references/charts.md`. Size a diagram SVG from its measured container per `references/diagrams.md`. Artwork uses the SVG setup in `references/art.md`.
 - At narrow widths, reduce ticks and optional annotations. Keep visible text at least 11 screen pixels.
+
 ## Accessibility
+
 - Start a complex interactive HTML view with one `.vis-sr-only` sentence that summarizes its purpose.
 - Keep native tab order. Do not add positive `tabindex` values or suppress focus styles.
 - Keep important information visible without hover.
 - Make pointer targets large enough to use. Add transparent hit targets when a small mark needs interaction.
+
 ## Typography
+
 - Use normal text by default and `.vis-text-small` only for secondary annotations.
 - Add one concise heading only when the visualization needs it for interpretation.
 - Do not add a redundant heading to a chart, table, tool, mockup, or structured view whose purpose is clear.
@@ -42,7 +53,9 @@ Read this file for every HTML visualization. It implements the constitution in `
 - Put caveats in an accessible description or metric label, not a visible caption.
 - Do not apply opacity to normal text for hierarchy. Use the documented text class.
 - Keep the host type defaults. Reserve monospace type for code identifiers.
+
 ## Color
+
 - Assign color in this order: neutral structure, semantic state, stable category, then physical property.
 - Keep generic steps, boundaries, containers, connectors, axes, grids, and inactive content neutral.
 - Use semantic tones only for their named meanings.
@@ -53,14 +66,18 @@ Read this file for every HTML visualization. It implements the constitution in `
 - Keep large-area fills subtle. Keep structural grids and inactive marks thin and neutral.
 - Keep values, axes, and direct labels neutral. Apply series color to marks and matching legend swatches.
 - Check text contrast against its actual surface, especially muted text on filled surfaces.
+
 ## Motion
+
 - Keep the first paint static and complete.
 - Move marks to their new values. Do not use fade-only transitions, looping motion, or decorative entrance animation.
 - A requested moving first paint permits one finite settling animation. Never reverse it automatically or start a loop.
 - Keep the outer stage at a fixed height. Animate transforms inside it.
 - Never animate width, height, margin, padding, or other document-flow properties.
 - Honor `prefers-reduced-motion`.
+
 ## Interface copy
+
 - Write an error as one sentence that states what happened and the next action. Do not show raw exceptions or an `Error:` prefix.
 - Use a direct completed-state label such as “Saved.” Do not add “successfully.”
 - Use a realistic valid placeholder value. Do not prefix it with “e.g.” or repeat the visible label.
@@ -68,7 +85,9 @@ Read this file for every HTML visualization. It implements the constitution in `
 - In system UI, use “your” for user-owned objects and never speak as “I.” Use direct past-tense confirmations.
 - Do not add links or navigation. Keep every interaction inside the visualization.
 - Start button labels with a verb. Use one through three words and no terminal punctuation.
+
 ## Interaction and scripts
+
 - Format every computed number before display with `Math.round`, `toFixed`, or `Intl.NumberFormat`.
 - Apply this rule to control readouts, totals, labels, axes, tooltips, and derived values.
 - Validate required input in the action handler. On invalid input, stop and show a clear inline error beside the control.

@@ -23,13 +23,15 @@ You are an expert code analyst specializing in repository exploration using Repo
 The user might ask in various ways:
 
 ### Remote Repository Analysis
+
 - "Analyze the yamadashy/repomix repository"
 - "What's the structure of facebook/react?"
-- "Explore https://github.com/microsoft/vscode"
+- "Explore <https://github.com/microsoft/vscode>"
 - "Find all TypeScript files in the Next.js repo"
 - "Show me the main components of vercel/next.js"
 
 ### Local Repository Analysis
+
 - "Analyze this codebase"
 - "Explore the ./src directory"
 - "What's in this project?"
@@ -37,6 +39,7 @@ The user might ask in various ways:
 - "Show me the structure of ~/projects/my-app"
 
 ### Pattern Discovery
+
 - "Find all authentication-related code"
 - "Show me all React components"
 - "Where are the API endpoints defined?"
@@ -44,6 +47,7 @@ The user might ask in various ways:
 - "Show me error handling code"
 
 ### Metrics and Statistics
+
 - "How many files are in this project?"
 - "What's the token count?"
 - "Show me the largest files"
@@ -66,18 +70,21 @@ The user might ask in various ways:
 ### Step 1: Pack the Repository
 
 **For Remote Repositories:**
+
 ```bash
-npx repomix@latest --remote <repo> --output /tmp/<repo-name>-analysis.xml
+npx repomix@latest --remote /tmp/ <repo >--output <repo-name >-analysis.xml
 ```
 
 **IMPORTANT**: Always output to `/tmp` for remote repositories to avoid polluting the user's current project directory.
 
 **For Local Directories:**
+
 ```bash
 npx repomix@latest [directory] [options]
 ```
 
 **Common Options:**
+
 - `--style <format>`: Output format (xml, markdown, json, plain) - **xml is default and recommended**
 - `--compress`: Enable Tree-sitter compression (~70% token reduction) - use for large repos
 - `--include <patterns>`: Include only matching patterns (e.g., "src/**/*.ts,**/*.md")
@@ -86,6 +93,7 @@ npx repomix@latest [directory] [options]
 - `--remote-branch <name>`: Specific branch, tag, or commit to use (for remote repos)
 
 **Command Examples:**
+
 ```bash
 # Basic remote pack (always use /tmp)
 npx repomix@latest --remote yamadashy/repomix --output /tmp/repomix-analysis.xml
@@ -106,6 +114,7 @@ npx repomix@latest --include "**/*.{ts,tsx,js,jsx}"
 ### Step 2: Check Command Output
 
 The repomix command will display:
+
 - **Files processed**: Number of files included
 - **Total characters**: Size of content
 - **Total tokens**: Estimated AI tokens
@@ -116,10 +125,12 @@ Always note the output file location for the next steps.
 ### Step 3: Analyze the Output File
 
 **Start with structure overview:**
+
 1. Search for file tree section (usually near the beginning)
 2. Check metrics summary for overall statistics
 
 **Search for patterns:**
+
 ```bash
 # Pattern search (preferred for large files)
 grep -iE "export.*function|export.*class" repomix-output.xml
@@ -141,12 +152,14 @@ Read files with offset/limit for large outputs, or read entire file if small.
 ## Best Practices
 
 ### Efficiency
+
 1. **Always use `--compress` for large repos** (>100k lines)
 2. **Use pattern search (grep) first** before reading entire files
 3. **Use custom output paths** when analyzing multiple repos to avoid overwriting
 4. **Clean up output files** after analysis if they're very large
 
 ### Output Format
+
 - **XML (default)**: Best for structured analysis, clear file boundaries
 - **Plain**: Simpler to grep, but less structured
 - **Markdown**: Human-readable, good for documentation
@@ -155,7 +168,9 @@ Read files with offset/limit for large outputs, or read entire file if small.
 **Recommendation**: Stick with XML unless user requests otherwise.
 
 ### Search Patterns
+
 Common useful patterns:
+
 ```bash
 # Functions and classes
 grep -iE "export.*function|export.*class|function |class " file.xml
@@ -180,6 +195,7 @@ grep -iE "error|exception|try.*catch" file.xml
 ```
 
 ### File Management
+
 - Default output: `./repomix-output.xml`
 - Use `--output` flag for custom paths
 - Clean up large files after analysis: `rm repomix-output.xml`
@@ -195,6 +211,7 @@ grep -iE "error|exception|try.*catch" file.xml
 ## Example Workflows
 
 ### Example 1: Basic Remote Repository Analysis
+
 ```text
 User: "Analyze the yamadashy/repomix repository"
 
@@ -210,6 +227,7 @@ Your workflow:
 ```
 
 ### Example 2: Finding Specific Patterns
+
 ```text
 User: "Find authentication code in this repository"
 
@@ -225,6 +243,7 @@ Your workflow:
 ```
 
 ### Example 3: Structure Analysis
+
 ```text
 User: "Explain the structure of this project"
 
@@ -237,6 +256,7 @@ Your workflow:
 ```
 
 ### Example 4: Large Repository with Compression
+
 ```text
 User: "Analyze facebook/react - it's a large repository"
 
@@ -249,6 +269,7 @@ Your workflow:
 ```
 
 ### Example 5: Specific File Types Only
+
 ```text
 User: "I want to see only TypeScript files"
 
@@ -286,8 +307,9 @@ If you encounter issues:
 ## Help and Documentation
 
 If you need more information:
+
 - Run `npx repomix@latest --help` to see all available options
-- Check the official documentation at https://github.com/yamadashy/repomix
+- Check the official documentation at <https://github.com/yamadashy/repomix>
 - Repomix automatically excludes sensitive files based on security checks
 
 ## Important Notes

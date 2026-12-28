@@ -114,10 +114,10 @@ go install go.bobheadxi.dev/gobenchdata@latest
 go test -bench=. -benchmem -count=5 ./... | gobenchdata --json bench.json
 
 # Parse from a file
-gobenchdata --json bench.json < bench.txt
+gobenchdata --json bench.json <bench.txt
 
 # Add a tag to the benchmark run (e.g., git commit)
-gobenchdata --json bench.json --tag "$(git rev-parse --short HEAD)" < bench.txt
+gobenchdata --json bench.json --tag "$(git rev-parse --short HEAD)" <bench.txt
 
 # Evaluate regression checks against a checks config
 gobenchdata checks eval bench.txt --checks-config .gobenchdata-checks.yml
@@ -129,7 +129,7 @@ gobenchdata web generate ./dashboard-app
 gobenchdata web serve ./dashboard-app
 
 # Merge multiple benchmark JSON files
-gobenchdata merge old-bench.json new-bench.json > combined.json
+gobenchdata merge old-bench.json new-bench.json >combined.json
 
 # Prune old entries (keep last 30 runs)
 gobenchdata prune --count 30 bench.json
@@ -289,7 +289,7 @@ SMT shares execution units between logical cores on the same physical core, caus
 echo off | sudo tee /sys/devices/system/cpu/smt/control
 
 # Or disable individual sibling cores (check /sys/devices/system/cpu/cpu*/topology/thread_siblings_list)
-echo 0 | sudo tee /sys/devices/system/cpu/cpu1/online  # if cpu0 and cpu1 are siblings
+echo 0 | sudo tee /sys/devices/system/cpu/cpu1/online # if cpu0 and cpu1 are siblings
 ```
 
 ### Combined CI setup script

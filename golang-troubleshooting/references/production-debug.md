@@ -25,8 +25,8 @@ Capture all profiles before restarting the process. The curl commands in [pprof.
 
 ```bash
 ps aux | grep myapp
-lsof -p PID | wc -l       # file descriptors
-ss -s                       # socket summary
+lsof -p PID | wc -l # file descriptors
+ss -s               # socket summary
 netstat -an | grep ESTABLISHED | wc -l
 ```
 

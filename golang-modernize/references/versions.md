@@ -762,7 +762,7 @@ For future Go versions, use the project's intended target version. Do not use AP
 Go 1.26 rewrote `go fix` to apply a subset of modernize-style analyzers automatically. Check `go tool fix help` for exact coverage; some modernizations still require linting or manual review.
 
 ```bash
-go fix ./...  # applies the enabled safe transformations
+go fix ./... # applies the enabled safe transformations
 ```
 
 ---

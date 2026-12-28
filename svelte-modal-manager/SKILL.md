@@ -43,7 +43,7 @@ Source: `docs/readme.md:L25-27`.
 
 | Requirement     | Detail                                                                                                                                                                                                                                                                                                                                                                    | Evidence                                               |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
-| Peer dependency | `svelte ^5.0.0`                                                                                                                                                                                                                                                                                                                                                           | `package.json:L47-49`                                  |
+| Peer dependency | `svelte >= 5 / sveltekit` >=3                                                                                                                                                                                                                                                                                                                                             | `package.json:L47-49`                                  |
 | Bundler         | Must apply the `svelte` export condition and compile `.svelte` and `.svelte.js` files from `node_modules`. The package ships uncompiled (`dist/modal.svelte`; `dist/instance.svelte.js` contains `$state`). Vite 6.2.0 + `@sveltejs/vite-plugin-svelte` 7.3.0 resolves `.` to `dist/index.js` `[P]`. Vite without the plugin and plain Node ESM fail to resolve `.` `[P]` | `package.json:L6-12`                                   |
 | Import path     | Package root only. No subpath resolves to a file `[P][T]`                                                                                                                                                                                                                                                                                                                 | `package.json:L6-12`                                   |
 | Runtime         | Browser only. `open()` reads `document`                                                                                                                                                                                                                                                                                                                                   | `src/lib/manager.ts:L31,L43`                           |
@@ -98,7 +98,7 @@ Minimum bootstrap (from `docs/readme.md:L80-97,L129-148`; `[T]`):
 
 ### Data flow
 
-```
+```text
 caller ── manager.open(config) ──► new ModalInstance(config)      instance.svelte.ts:L26-29
                                    ├─ instance.config = new ModalConfig(config)  (shallow copy, id generated)
                                    └─ instance.props  = config.props             ($state)

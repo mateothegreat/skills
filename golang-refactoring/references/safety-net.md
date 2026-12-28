@@ -80,15 +80,15 @@ func (r *Report) Generate(ctx context.Context, id int) (Summary, error) {
 This is the fast net from the Core Loop in [SKILL.md](../SKILL.md), escalated only as far as the change actually requires:
 
 ```bash
-go build ./...                              # fastest gate — compile errors
-go vet ./...                                 # correctness checks the compiler doesn't do
-go test ./...                                # full test suite
-go test -run TestName ./pkg/...              # target one test while iterating
-go test -race ./...                          # concurrency changes — see samber/cc-skills-golang@golang-testing for race-detector and testing/synctest mechanics
+go build ./...                  # fastest gate — compile errors
+go vet ./...                    # correctness checks the compiler doesn't do
+go test ./...                   # full test suite
+go test -run TestName ./pkg/... # target one test while iterating
+go test -race ./...             # concurrency changes — see samber/cc-skills-golang@golang-testing for race-detector and testing/synctest mechanics
 go test -covermode=atomic -coverpkg=./... -coverprofile=cover.out ./...
 go tool cover -func=cover.out                 # per-function and total coverage, ranked
 go tool cover -html=cover.out                 # visual red/green source view
-go test -bench=. -benchmem -count=10 > new.txt   # capture before AND after with the same command, then:
+go test -bench=. -benchmem -count=10 >new.txt # capture before AND after with the same command, then:
 benchstat old.txt new.txt                     # `~` means no statistically significant difference — the desired result for a behavior-preserving refactor; anything else is a signal to stop and investigate, not noise to shrug off
 ```
 

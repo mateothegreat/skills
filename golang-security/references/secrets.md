@@ -164,7 +164,7 @@ func (m *AWSSecretsManager) GetSecret(name string) (string, error) {
 
 ### .gitignore Patterns
 
-```
+```text
 # Secrets
 .env
 .env.local

@@ -121,7 +121,7 @@ For CI pipeline setup (GitHub Actions with `golangci-lint-action`), see the `sam
 
 Each issue follows this format:
 
-```
+```text
 path/to/file.go:42:10: message describing the issue (linter-name)
 ```
 

@@ -31,8 +31,8 @@ git diff HEAD~5
 
 # Binary search for the breaking commit
 git bisect start
-git bisect bad          # current commit is broken
-git bisect good abc123  # this commit was working
+git bisect bad         # current commit is broken
+git bisect good abc123 # this commit was working
 # git bisect will walk you to the breaking commit
 ```
 
@@ -81,8 +81,8 @@ Sometimes the bug is not in your code. Before diving deeper, verify that externa
 ```bash
 # Reproduce an API call outside your app
 curl -v -X POST https://api.example.com/endpoint \
-  -H "Content-Type: application/json" \
-  -d '{"key": "value"}'
+	-H "Content-Type: application/json" \
+	-d '{"key": "value"}'
 
 # Check database content directly
 psql -h localhost -U myuser -d mydb -c "SELECT * FROM orders WHERE id = 123"
@@ -150,16 +150,17 @@ If the information is missing, **ask the user** what monitoring and observabilit
 
 - **Datadog** — APM traces, error tracking, and infrastructure metrics are available. Query examples:
 
-  ```
+  ```text
   avg:trace.http.request.duration{service:myapp} by {resource_name}
   sum:trace.http.request.errors{service:myapp}.as_count()
   avg:runtime.go.num_goroutine{service:myapp}
   ```
 
 - **Sentry** — Captured exceptions, breadcrumbs, and error grouping are available. Sentry often captures the full stack trace and context of the first occurrence.
+
 - **ELK (Elasticsearch + Logstash + Kibana)** — Structured logs can be searched for error patterns:
 
-  ```
+  ```text
   level:error AND service:myapp AND @timestamp:[now-1h TO now]
   ```
 

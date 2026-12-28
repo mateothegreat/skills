@@ -1,5 +1,5 @@
 ---
-name: go-restapi
+name: golang-rest-api
 description: Generate a complete Go REST API repository from an application specification. Use when the user asks to build, scaffold, or generate a new REST API, a backend service, or a Go API with PostgreSQL, sessions, RBAC, OpenAPI/Swagger, status workflows, an audit log, or Kubernetes deployment manifests. Also use when the user says "/api", mentions the meta-prompt build, or references an input file for a new service.
 ---
 
@@ -18,7 +18,7 @@ This skill orchestrates a multi-package Go REST API build. It does not generate 
 
 ## Input
 
-The text that follows `/api` is the requirements for the build. It takes one of three forms:
+$1 is the requirements for the build. It takes one of three forms:
 
 - **Free-form requirements.** Prose that describes the application. Derive the inputs from it as step 2 describes.
 - **An input file.** A path to a file in the format of `input.md`, or inline YAML for `APP_SPEC`. Read the inputs from it and use it in place of `input.md`.

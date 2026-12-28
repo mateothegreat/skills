@@ -157,7 +157,7 @@ SIMD (Single Instruction Multiple Data) optimized operations for numeric types o
 
 ## Decision Flowchart
 
-```
+```text
 Start with lo.Map/Filter/Reduce (immutable, safe)
   │
   ├─ Profiler shows allocation pressure?

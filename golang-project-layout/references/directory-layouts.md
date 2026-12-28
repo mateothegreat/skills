@@ -14,7 +14,7 @@
 
 ## Universal Layout (Most Projects)
 
-```
+```text
 project/
 ├── cmd/                    # Entry points - ONE subdirectory per main package
 │   ├── server/            # Main application #1
@@ -54,7 +54,7 @@ project/
 
 For simple tools, keep it minimal:
 
-```
+```text
 my-tool/
 ├── cmd/
 │   └── my-tool/
@@ -71,7 +71,7 @@ my-tool/
 
 ## Libraries (Reusable Code)
 
-```
+```text
 my-library/
 ├── example/               # Example
 ├── logger/                # Public package
@@ -101,7 +101,7 @@ my-library/
 
 ### Single Application
 
-```
+```text
 cmd/
 └── myapp/
     └── main.go    // package main
@@ -111,7 +111,7 @@ cmd/
 
 When you need multiple binaries (e.g., server, CLI tool, migration utility):
 
-```
+```text
 cmd/
 ├── server/
 │   └── main.go        // Runs the API server
@@ -132,15 +132,15 @@ Each `main.go`:
 **Building all binaries:**
 
 ```bash
-go build ./cmd/...        # Build all main packages
-go build ./cmd/server     # Build specific binary
+go build ./cmd/...    # Build all main packages
+go build ./cmd/server # Build specific binary
 ```
 
 ## Common Mistakes to Avoid
 
 ### Don't Do This
 
-```
+```text
 myproject/
 ├── src/              # Go doesn't use /src (Java pattern)
 ├── main.go           # Don't put main at root
@@ -151,7 +151,7 @@ myproject/
 
 ### Do This Instead
 
-```
+```text
 myproject/
 ├── cmd/
 │   └── myapp/

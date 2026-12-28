@@ -93,7 +93,7 @@ benchstat old.txt new.txt
 
 Output:
 
-```
+```text
 goos: linux
 goarch: amd64
 pkg: myapp/pkg/parser
@@ -132,7 +132,7 @@ benchstat automatically normalizes units for display:
 
 ### When the `~` symbol appears
 
-```
+```text
 Parse-32    4.592µ ± 8%   4.481µ ± 7%  ~ (p=0.089 n=10)
 ```
 
@@ -348,7 +348,7 @@ benchstat -row .name -col goos -table goarch results.txt
 
 For metrics that should not vary between runs (e.g., binary size, generated code size):
 
-```
+```text
 BenchmarkSize 1 42 custom-bytes/op
 Unit custom-bytes/op assume=exact
 ```
@@ -375,8 +375,8 @@ go test -c -o new.test ./pkg/parser
 
 # Interleave runs — alternating reduces systematic bias
 for i in $(seq 1 10); do
-    ./old.test -test.bench=BenchmarkParse -test.benchmem >> old.txt
-    ./new.test -test.bench=BenchmarkParse -test.benchmem >> new.txt
+	./old.test -test.bench=BenchmarkParse -test.benchmem >>old.txt
+	./new.test -test.bench=BenchmarkParse -test.benchmem >>new.txt
 done
 
 benchstat old.txt new.txt

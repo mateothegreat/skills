@@ -28,7 +28,7 @@ Use Go workspaces (`go.work`) when:
 
 Example monorepo with multiple modules:
 
-```
+```text
 my-monorepo/
 ├── go.work                    # Workspace file (see below)
 ├── pkg/

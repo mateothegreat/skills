@@ -52,7 +52,7 @@ For trivial single-purpose tools with no subcommands and few flags, stdlib `flag
 
 Organize CLI commands in `cmd/myapp/` with one file per command. Keep `main.go` minimal — it only calls `Execute()`.
 
-```
+```text
 myapp/
 ├── cmd/
 │   └── myapp/

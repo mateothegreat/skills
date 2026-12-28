@@ -2,6 +2,7 @@
 name: review-bugbot
 description: Review code changes with Bugbot subagent.
 ---
+
 # Review Bugbot
 
 Use this skill when the user asks to run `/review-bugbot`.
@@ -21,7 +22,6 @@ When you review in place:
 
 Launch a subagent only when `bugbot` is an available subagent type and this run is not already the Bugbot reviewer.
 
-
 Launch exactly one `bugbot` subagent with:
 
 - `run_in_background: false` unless explicitly asked to run in background
@@ -33,6 +33,7 @@ When you launch the subagent, it computes the local diff from the repository pat
 By default, the review subagent infers the repository's actual base branch, such as `main`, when computing `branch changes`. In most cases, do not provide `Base Branch`. Only provide it if you know the current branch or PR should be compared against a specific branch other than the repository's default base branch, such as when you created the current branch from another branch.
 
 Special case: if the user explicitly asks to review a specific PR or branch, make sure that target is checked out before launching the subagent:
+
 - Examples include `github.com/... /review`, `review {link}`, or `review {branch-name}`.
 - Resolve the provided PR link, PR number, or branch name to the PR head branch or named branch.
 - Check whether the target branch is already the currently checked out local branch. If it is, continue.
@@ -56,6 +57,7 @@ Default to `branch changes`, which reviews branch changes against the merge-base
 If you launched a subagent and it fails before producing findings, inspect the failure text.
 
 - If the failure is caused by calling the subagent incorrectly, such as a missing `Full Repository Path`, missing `Diff`, wrong prompt shape, or wrong subagent type, correct the invocation and retry it once immediately.
+
 - If the subagent reports it could not compute the diff (for example an empty diff, missing diff metadata, or that it could not compute the diff), retry once with `Diff: natural language`, omitting `Base Branch` and providing a `Change Description`. The subagent will read those files directly. Only use this as a last resort, after the regular diff-based review has failed because the diff could not be computed.
 
   Write the `Change Description` as one block per changed file: a `<path> (added|modified|deleted|renamed)` header followed by bullet points of what changed. Mention line numbers or ranges inline where they help and you know them (for example `(L40-58)` or `around L120`); they are optional, not required on every bullet. Example:
@@ -70,7 +72,9 @@ If you launched a subagent and it fails before producing findings, inspect the f
   src/auth/mfa.ts (added):
   - new verifyMfaCode() (L1-30) that calls the TOTP service and rate-limits attempts
   ```
+
 - For any other subagent failure, retry once with the same prompt shape.
+
 - If the same failure persists after the retry, stop. Briefly tell the user that the review subagent could not complete and include the short error or blocker. Do not keep retrying.
 
 When you launched a subagent, after it finishes, summarize the result:

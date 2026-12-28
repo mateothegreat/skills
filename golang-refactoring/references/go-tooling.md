@@ -34,9 +34,9 @@ When a change recurs across many call sites, reach for a generated rewrite tool 
 ```bash
 gofmt -r 'bytes.Compare(a, b) == 0 -> bytes.Equal(a, b)' -w file.go
 gofmt -r 'bytes.Compare(a, b) != 0 -> !bytes.Equal(a, b)' -w file.go
-gofmt -s -w file.go    # -s additionally simplifies (e.g. s[a:len(s)] -> s[a:])
-gofmt -l .             # list non-conforming files — useful as a CI gate
-gofmt -d file.go       # show the diff without writing
+gofmt -s -w file.go # -s additionally simplifies (e.g. s[a:len(s)] -> s[a:])
+gofmt -l .          # list non-conforming files — useful as a CI gate
+gofmt -d file.go    # show the diff without writing
 ```
 
 - Because it can't see types, it cannot target "every `bytes.Compare` call on a `[]byte`, but not a look-alike function of the same name from another package" — that distinction needs `eg`.
@@ -69,7 +69,7 @@ eg -t template.go -w ./...
 
 `github.com/uber-go/gopatch` operates at the statement level and tracks imports as part of the patch, so it can work on code that doesn't fully compile mid-refactor — useful for the messy in-between states of a large migration. A patch declares metavariables between `@@` markers, then a diff-like body:
 
-```
+```text
 @@
 var x expression
 @@
@@ -79,7 +79,7 @@ var x expression
 
 ```bash
 gopatch -p rewrite.patch ./...
-gopatch -d -p rewrite.patch ./...    # dry-run — show the diff only
+gopatch -d -p rewrite.patch ./... # dry-run — show the diff only
 ```
 
 - Still beta; the project frames it as covering roughly 80% of a migration, not 100%.
@@ -111,13 +111,13 @@ go run golang.org/x/tools/go/analysis/passes/inline/cmd/inline@latest -fix ./...
 ### Always run after a bulk rewrite
 
 ```bash
-goimports -w .    # organizes imports added/left dangling by gofmt -r, eg, or a hand-rolled fixer
+goimports -w . # organizes imports added/left dangling by gofmt -r, eg, or a hand-rolled fixer
 ```
 
 ```bash
-deadcode ./...                     # find code orphaned by a removal-heavy refactor
-deadcode -test ./...                # include test binaries — unreached public API here signals a coverage gap, not dead code
-deadcode -whylive=funcName ./...    # shortest reachability path proving a function is still live
+deadcode ./...                   # find code orphaned by a removal-heavy refactor
+deadcode -test ./...             # include test binaries — unreached public API here signals a coverage gap, not dead code
+deadcode -whylive=funcName ./... # shortest reachability path proving a function is still live
 ```
 
 - `golang.org/x/tools/cmd/deadcode` builds its reachability graph with Rapid Type Analysis from `main`/`init`, so it is unsound with respect to assembly, `go:linkname`, and reflection-driven dispatch — treat a "dead" verdict as a strong hint, not a proof, on code that uses any of those.

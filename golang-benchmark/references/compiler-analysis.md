@@ -54,7 +54,7 @@ go build -gcflags="-m" ./pkg/parser 2>&1 | grep "does not escape"
 
 ### Reading the output
 
-```
+```text
 ./pkg/parser/parse.go:15:6: can inline Parse
 ./pkg/parser/parse.go:42:13: &result escapes to heap
 ./pkg/parser/parse.go:42:13:   flow: ~r0 = &result:
@@ -110,7 +110,7 @@ go build -gcflags="-m" ./pkg/handler 2>&1 | grep -E "(inline|escape|moved to hea
 
 ### Reading the output
 
-```
+```text
 ./pkg/handler/handler.go:20:6: can inline validateInput
 ./pkg/handler/handler.go:35:6: cannot inline HandleRequest: function too complex: cost 120 exceeds budget 80
 ./pkg/handler/handler.go:42:19: inlining call to validateInput
@@ -239,10 +239,10 @@ GOARCH=arm64 go build -gcflags="-S" ./pkg/parser 2>&1 | head -200
 
 ```bash
 # Before your change
-go build -gcflags="-S" ./pkg/parser 2>&1 > asm-before.txt
+go build -gcflags="-S" ./pkg/parser 2>&1 >asm-before.txt
 
 # After your change
-go build -gcflags="-S" ./pkg/parser 2>&1 > asm-after.txt
+go build -gcflags="-S" ./pkg/parser 2>&1 >asm-after.txt
 
 # Diff the assembly
 diff asm-before.txt asm-after.txt

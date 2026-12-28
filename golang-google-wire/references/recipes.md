@@ -14,7 +14,7 @@ End-to-end examples. Each recipe is self-contained.
 
 A typical service: parsed config → DB (with cleanup) → Redis (with cleanup) → repo → service → HTTP server.
 
-```
+```text
 myapp/
 ├── config/
 │   ├── config.go

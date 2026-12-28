@@ -56,16 +56,16 @@ for _, tt := range tests {
 ## Useful Test Flags
 
 ```bash
-go test -v ./...                          # verbose output
-go test -run TestName -v ./pkg/...        # single test
-go test -count=1 ./...                    # disable cache
-go test -timeout 10s ./...                # short timeout (find hangs)
-go test -parallel 1 ./...                 # sequential execution
-go test -race ./...                       # race detector
-go test -cover ./...                      # coverage summary
-go test -coverprofile=c.out ./... && go tool cover -html=c.out  # coverage report
-go test -failfast ./...                   # stop on first failure
-go test -shuffle=on ./...                # randomize test order (Go 1.17+)
+go test -v ./...                                               # verbose output
+go test -run TestName -v ./pkg/...                             # single test
+go test -count=1 ./...                                         # disable cache
+go test -timeout 10s ./...                                     # short timeout (find hangs)
+go test -parallel 1 ./...                                      # sequential execution
+go test -race ./...                                            # race detector
+go test -cover ./...                                           # coverage summary
+go test -coverprofile=c.out ./... && go tool cover -html=c.out # coverage report
+go test -failfast ./...                                        # stop on first failure
+go test -shuffle=on ./...                                      # randomize test order (Go 1.17+)
 ```
 
 ## Debugging Flaky Tests

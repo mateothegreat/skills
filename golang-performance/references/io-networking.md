@@ -179,7 +179,7 @@ In rare scenarios where each pipeline stage saturates a _different_ resource (CP
 
 Imagine processing records: Stage A compresses (CPU-bound), Stage B writes to disk (I/O-bound), Stage C uploads to network (network-bound). Sequential execution wastes resources:
 
-```
+```text
 Time:    0       10      20      30      40      50
 CPU:     AAAAAAAAAA|..........|..........|..........|
 Disk:    ..........|BBBBBBBBBB|..........|..........|
@@ -188,7 +188,7 @@ Network: ..........|..........|CCCCCCCCCC|..........|
 
 Concurrent stages let resources work in parallel:
 
-```
+```text
 Time:    0       10      20      30      40      50
 CPU:     AAAAAAAAAA|AA........|
 Disk:    ..........|BBBBBBBBBB|BB........|

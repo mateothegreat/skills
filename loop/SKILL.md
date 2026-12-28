@@ -4,6 +4,7 @@ description: >-
   Run a prompt or skill in this session on a recurring or variable interval
   (e.g. /loop 5m /foo).
 ---
+
 # Loop
 
 Run `/loop` on a recurring or variable interval. First decide which mechanism applies from the tools you have, then follow only that section below:
@@ -22,11 +23,11 @@ Accept `/loop [interval] <prompt>`.
 
 Use intervals like `30s`, `5m`, `2h`, `1d`. Convert unit words to short units. If the user gives a cron-style phrase ("every weekday at 9am") and the subscription-timer mechanism is in use, pass it as a cron expression instead of a delay.
 
-# Subscription timer (cloud)
+## Subscription timer (cloud)
 
 Use the `cursor-subscriptions` MCP timer to wake this Cloud Agent on a recurring schedule using `cursor-subscriptions-subscribe_timer`.
 
-## Schedule
+### Schedule
 
 Call `cursor-subscriptions-subscribe_timer` with:
 
@@ -38,11 +39,11 @@ Run the prompt once immediately so the first server tick is not a cold start. Th
 
 Each subsequent tick arrives as a normal follow-up prompt. Do not arm anything client-side; the server keeps firing until you unsubscribe or the timer expires.
 
-## Changing an existing timer
+### Changing an existing timer
 
 `subscribe_timer` does **not** update an existing timer in place. If a live timer with the same `name` already exists, the server returns its current `subscriptionId` with `created: false` and **drops the `prompt`, `cron`, and `delaySeconds` you just passed**. To actually change any of those, call `cursor-subscriptions-unsubscribe` for the current `subscriptionId` first, then `cursor-subscriptions-subscribe_timer` with the new values.
 
-## Dynamic Schedule
+### Dynamic Schedule
 
 The user wants the agent to self-pace. `cursor-subscriptions` can watch CI checks with `cursor-subscriptions-subscribe_github_ci` or `cursor-subscriptions-subscribe_origin_ci`, but it has no event-watcher analog for arbitrary signals such as file changes or log lines. For those signals, the only knob is the time interval.
 
@@ -51,7 +52,7 @@ The user wants the agent to self-pace. `cursor-subscriptions` can watch CI check
 3. On each tick, if the next desired interval is unchanged, do nothing — the timer keeps firing.
 4. To change pace, **unsubscribe first** (`cursor-subscriptions-unsubscribe` with the current `subscriptionId`), then `cursor-subscriptions-subscribe_timer` with the same `name` and the new `delaySeconds`. Skipping the unsubscribe is a silent no-op: the server returns the existing subscription unchanged and ignores the new `delaySeconds`.
 
-## Stop
+### Stop
 
 1. Call `cursor-subscriptions-list_subscriptions` to find the row whose name matches `loop-<purpose>`.
 2. Call `cursor-subscriptions-unsubscribe` with that `subscriptionId`.
@@ -59,18 +60,18 @@ The user wants the agent to self-pace. `cursor-subscriptions` can watch CI check
 
 If several timers match the purpose and you cannot disambiguate, surface the candidates to the user and ask which one to stop.
 
-## Guidance
+### Guidance
 
 - Use a unique `name` per loop so unrelated timers do not collide.
 - Do not start a local `sleep` loop or any background shell wake — they do not work in cloud.
 - Re-arming with the same `name` on a live timer is a silent no-op — the new `prompt` / `cron` / `delaySeconds` are dropped. To change anything about a live timer, unsubscribe first.
 - On stop, do not schedule another timer.
 
-# Monitored shell output (local)
+## Monitored shell output (local)
 
 Use monitored shell output to wake the agent for recurring local work.
 
-## Fixed Schedule
+### Fixed Schedule
 
 ```bash
 while true; do
@@ -88,7 +89,7 @@ done
 7. Track the PID so the agent can stop the loop if asked.
 8. Briefly confirm: the interval, that the prompt already ran once, when the first tick will arrive, and that the loop will fire on each tick until stopped. On later ticks, give a short update of what changed. On stop, say the loop has stopped and why.
 
-## Dynamic Schedule
+### Dynamic Schedule
 
 The user wants the agent to self-pace. Decide what makes the next iteration worth running — a passage of time, or an observable event.
 
@@ -107,11 +108,11 @@ echo 'AGENT_LOOP_WAKE_<purpose> {"prompt":"<prompt>"}'
 5. **To stop**, kill any watcher PID and don't arm the next heartbeat.
 6. Briefly confirm: that you're self-pacing, whether a watcher is the primary wake signal, what fallback delay you picked, and that the prompt already ran.
 
-## Prompt Payload
+### Prompt Payload
 
 Wake notifications include an output file path, not a submitted prompt. Put the prompt beside the sentinel, preferably as JSON. On wake, read the latest matching line and act on its `prompt`. The prompt may vary by tick.
 
-## Guidance
+### Guidance
 
 - Title shell commands as `Loop <schedule>: <prompt>` (e.g. `Loop every 5m: check deploy status`).
 - Adapt loop syntax to the user's shell (e.g. PowerShell `while ($true) { ... Start-Sleep }` on Windows). The examples above use bash.

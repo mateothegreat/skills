@@ -133,7 +133,7 @@ Paste benchstat output in the commit body when the change has a measurable perfo
 
 Commit format:
 
-```
+```text
 perf(parser): reduce Parse allocations 50% with sync.Pool
 
 Replace per-call []byte allocation with a pooled buffer.

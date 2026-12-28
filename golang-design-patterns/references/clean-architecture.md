@@ -21,7 +21,7 @@ Apply clean architecture when you need strong separation between business logic 
 
 Dependencies point inward only. Inner layers never import outer layers.
 
-```
+```text
 Frameworks & Drivers  →  Interface Adapters  →  Use Cases  →  Entities
 (HTTP, DB, gRPC)         (handlers, repos)      (app logic)   (domain)
 ```
@@ -30,7 +30,7 @@ Each layer defines interfaces for what it needs. Outer layers implement those in
 
 ## Project Structure
 
-```
+```text
 order-service/
 ├── cmd/
 │   └── server/

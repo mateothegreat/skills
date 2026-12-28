@@ -62,8 +62,8 @@ Go 1.22+ expanded PGO to devirtualize more interface calls. Go 1.23+ reduced PGO
 - **Renamed**: `waitgroup` → `waitgroupgo`
 
 ```bash
-go fix ./...          # applies the enabled safe transformations
-go tool fix help      # check exact fixer coverage for the installed toolchain
+go fix ./...     # applies the enabled safe transformations
+go tool fix help # check exact fixer coverage for the installed toolchain
 ```
 
 `go doc` accepts `package@version` to look up a specific module version without changing `go.mod`, and `-ex` lists executable examples:

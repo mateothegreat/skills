@@ -4,7 +4,7 @@
 
 ## Where Config Lives
 
-```
+```text
 myapp/
 ├── cmd/myapp/
 │   ├── main.go                # Entry point

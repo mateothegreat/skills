@@ -74,7 +74,7 @@ This skill is not exhaustive — refer to library documentation and code example
 
 Every samber/slog pipeline follows a canonical ordering. Records flow left to right — place sampling first to drop early and avoid wasting CPU on records that never reach a sink.
 
-```
+```text
 record → [Sampling] → [Pipe: trace/PII] → [Router] → [Sinks]
 ```
 

@@ -142,7 +142,7 @@ logger := slog.New(
 
 Sampling MUST be the first stage in the pipeline. Placing it after formatting or routing wastes CPU on records that get dropped.
 
-```
+```text
 // WRONG: format then sample — CPU wasted on dropped records
 record → [Formatter] → [Sampling] → [Sink]
 

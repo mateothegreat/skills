@@ -111,7 +111,7 @@ Run each sub-prompt in a fresh sub-agent when sub-agents are available. Otherwis
 
 ## Report format
 
-```
+```text
 Report: <sub-prompt name> [<instance>]
 Status: complete | blocked
 Files created: <paths>

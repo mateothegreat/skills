@@ -162,22 +162,22 @@ On Linux and macOS, run every Agent SDK command through this wrapper:
 BDK_VERSION="0.8.7"
 BDK_PACKAGE="@grok/agent-sdk"
 case "$BDK_VERSION" in
-  __BDK_V*)
-    echo "The Agent SDK deploy skill is not bound to a package version." >&2
-    exit 1
-    ;;
+__BDK_V*)
+	echo "The Agent SDK deploy skill is not bound to a package version." >&2
+	exit 1
+	;;
 esac
 case "$BDK_PACKAGE" in
-  __BDK_P*)
-    echo "The Agent SDK deploy skill is not bound to a package name." >&2
-    exit 1
-    ;;
+__BDK_P*)
+	echo "The Agent SDK deploy skill is not bound to a package name." >&2
+	exit 1
+	;;
 esac
 
 run_bdk() {
-  env -u NODE_OPTIONS -u CURSOR_API_KEY \
-    CURSOR_API_KEY_FILE=/dev/null \
-    npx --yes "${BDK_PACKAGE}@${BDK_VERSION}" "$@"
+	env -u NODE_OPTIONS -u CURSOR_API_KEY \
+		CURSOR_API_KEY_FILE=/dev/null \
+		npx --yes "${BDK_PACKAGE}@${BDK_VERSION}" "$@"
 }
 ```
 
@@ -189,8 +189,8 @@ Verify the principal before any write:
 
 ```bash
 test -n "${CURSOR_SERVICE_ACCOUNT_KEY:-}" || {
-  echo "No attached Cursor service account." >&2
-  exit 1
+	echo "No attached Cursor service account." >&2
+	exit 1
 }
 run_bdk whoami --json
 ```
@@ -244,9 +244,9 @@ repeatable flags:
 
 ```bash
 run_bdk deploy \
-  --dir "$AGENT_DIR" \
-  --ref "$SOURCE_REF" \
-  --dry-run --json
+	--dir "$AGENT_DIR" \
+	--ref "$SOURCE_REF" \
+	--dry-run --json
 ```
 
 The dry run sends no change. It prints the request it would send. Show

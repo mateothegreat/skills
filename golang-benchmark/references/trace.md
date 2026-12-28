@@ -121,28 +121,28 @@ go tool trace -http=0.0.0.0:8080 trace.out
 
 ```bash
 # Network blocking profile — where goroutines wait on network I/O
-go tool trace -pprof=net trace.out > net.prof
+go tool trace -pprof=net trace.out >net.prof
 go tool pprof -top net.prof
 
 # Synchronization blocking profile — mutexes, channels, wait groups
-go tool trace -pprof=sync trace.out > sync.prof
+go tool trace -pprof=sync trace.out >sync.prof
 go tool pprof -top sync.prof
 
 # Syscall blocking profile — system calls that block goroutines
-go tool trace -pprof=syscall trace.out > syscall.prof
+go tool trace -pprof=syscall trace.out >syscall.prof
 go tool pprof -top syscall.prof
 
 # Scheduler latency profile — time between becoming runnable and actually running
-go tool trace -pprof=sched trace.out > sched.prof
+go tool trace -pprof=sched trace.out >sched.prof
 go tool pprof -top sched.prof
 ```
 
 You can chain with any pprof command — e.g., annotated source for a blocking function:
 
 ```bash
-go tool trace -pprof=sync trace.out > sync.prof
+go tool trace -pprof=sync trace.out >sync.prof
 go tool pprof -list=handleRequest sync.prof
-go tool pprof -svg sync.prof > sync-blocking.svg
+go tool pprof -svg sync.prof >sync-blocking.svg
 ```
 
 ### Full capture-to-analysis workflows
@@ -150,23 +150,23 @@ go tool pprof -svg sync.prof > sync-blocking.svg
 ```bash
 # Workflow 1: benchmark trace — capture, view, extract blocking profile
 go test -bench=BenchmarkParse -trace=trace.out ./pkg/parser
-go tool trace trace.out                                         # visual timeline
-go tool trace -pprof=sync trace.out > sync.prof                 # extract sync blocking
-go tool pprof -top -cum sync.prof                               # find worst sync blockers
-go tool pprof -list=processOrder sync.prof                      # annotated source
+go tool trace trace.out                        # visual timeline
+go tool trace -pprof=sync trace.out >sync.prof # extract sync blocking
+go tool pprof -top -cum sync.prof              # find worst sync blockers
+go tool pprof -list=processOrder sync.prof     # annotated source
 
 # Workflow 2: production trace — capture from running service, analyze scheduling
 curl -o trace.out http://localhost:6060/debug/pprof/trace?seconds=5
-go tool trace trace.out                                         # visual timeline
-go tool trace -pprof=sched trace.out > sched.prof               # extract scheduling latency
-go tool pprof -top sched.prof                                   # goroutines with worst scheduling delay
-go tool pprof -svg sched.prof > sched.svg                       # graph of scheduling bottlenecks
+go tool trace trace.out                          # visual timeline
+go tool trace -pprof=sched trace.out >sched.prof # extract scheduling latency
+go tool pprof -top sched.prof                    # goroutines with worst scheduling delay
+go tool pprof -svg sched.prof >sched.svg         # graph of scheduling bottlenecks
 
 # Workflow 3: test trace — capture during test run
 go test -trace=trace.out -run=TestSlowIntegration ./pkg/api
-go tool trace trace.out                                         # visual timeline
-go tool trace -pprof=net trace.out > net.prof                   # extract network blocking
-go tool pprof -top net.prof                                     # find network wait sites
+go tool trace trace.out                      # visual timeline
+go tool trace -pprof=net trace.out >net.prof # extract network blocking
+go tool pprof -top net.prof                  # find network wait sites
 ```
 
 ### `go tool trace` flags summary

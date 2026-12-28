@@ -4,6 +4,7 @@ description: >-
   Split current work into small reviewable PRs. Use when the user asks to split
   a chat, set of changes, branch, or PR.
 ---
+
 # Split to PRs
 
 Turn one pile of work into a few small PRs.
@@ -38,7 +39,7 @@ Ask for approval before starting.
   ```bash
   SHA=$(git stash create "pre-split")
   if [ -n "$SHA" ]; then
-    git update-ref "refs/backup/pre-split-$(date +%s)" "$SHA"
+  	git update-ref "refs/backup/pre-split-$(date +%s)" "$SHA"
   fi
   ```
 

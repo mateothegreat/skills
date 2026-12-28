@@ -28,7 +28,7 @@ GODEBUG=gctrace=1 ./app
 
 **Output:**
 
-```
+```text
 gc 123 @45.67s 4%: 0.8+10+0.3 ms clock, 6+5/10/0 ms cpu, 512->300->150 MB
 ```
 
@@ -79,15 +79,15 @@ go install github.com/go-delve/delve/cmd/dlv@latest
 ### Basic Usage
 
 ```bash
-dlv debug ./cmd/myapp          # debug a program
-dlv test ./mypackage           # debug a test
-dlv attach 12345               # attach to running process
-dlv exec ./myapp -- --flag=v   # execute binary with args
+dlv debug ./cmd/myapp        # debug a program
+dlv test ./mypackage         # debug a test
+dlv attach 12345             # attach to running process
+dlv exec ./myapp -- --flag=v # execute binary with args
 ```
 
 ### Common Commands
 
-```
+```text
 break main.main      # set breakpoint
 break file.go:42     # break at line
 continue             # continue execution

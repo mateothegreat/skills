@@ -32,7 +32,7 @@ Apply DDD when the business domain is complex enough that the code structure sho
 
 Organize by **bounded context**, grouping domain, application, and adapters vertically. This scales across multiple contexts and clarifies ownership.
 
-```
+```text
 order-service/
 ├── cmd/
 │   └── server/

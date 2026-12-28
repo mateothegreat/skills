@@ -41,6 +41,7 @@ Write commit messages terse and exact. Conventional Commits format. No fluff. Wh
 Diff: new endpoint for user profile with body explaining the why
 
 - ❌ "feat: add a new endpoint to get user profile information from the database"
+
 - ✅
 
   ```text

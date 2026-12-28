@@ -144,7 +144,7 @@ Suites group related tests with shared setup/teardown.
 
 ### Lifecycle
 
-```
+```text
 SetupSuite()    → once before all tests
   SetupTest()   → before each test
     TestXxx()

@@ -19,7 +19,7 @@
 
 Cobra commands have five run hooks. Cobra executes them in this fixed order:
 
-```
+```text
 PersistentPreRunE → PreRunE → RunE → PostRunE → PersistentPostRunE
 ```
 

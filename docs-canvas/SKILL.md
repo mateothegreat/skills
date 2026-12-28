@@ -12,7 +12,7 @@ Produces plain Markdown — no HTML/JS artifact — that still behaves like a na
 canvas: a table of contents at the top, sections collapsed to a title + one-line summary by
 default via GitHub-flavored `<details>`/`<summary>` (which renders as native expand/collapse in
 GitHub, Cursor, VS Code preview, and most Markdown viewers), embedded Mermaid via fenced
-`mermaid ` code blocks, and cross-reference links between sections. This is the deliverable —
+`mermaid` code blocks, and cross-reference links between sections. This is the deliverable —
 not a flat wall of headings.
 
 ## Workflow
@@ -72,6 +72,7 @@ Key mechanics (also documented inline in the template):
 - **TOC**: a nested Markdown list at the top, grouped by category, each entry linking to that
   section's heading anchor (`- [Title](#slugified-title)`). Standard GFM auto-slug rules: lowercase,
   spaces → hyphens, strip punctuation.
+
 - **Collapsible sections**:
 
   ```markdown
@@ -90,6 +91,7 @@ Key mechanics (also documented inline in the template):
 - **Nested drill-down**: put a `<details>` block inside another section's body for sub-detail
   (e.g. per-endpoint request/response schemas inside an API Reference section) — same syntax,
   smaller scope.
+
 - **Cross-references**: a short "**See also:**" line at the end of a section's body, linking to
   other section anchors — `**See also:** [Auth Flow](#auth-flow), [User Model](#user-model)`.
 
@@ -118,7 +120,7 @@ flowchart LR
 ```
 ````
 
-```
+```text
 
 ### 6. Updating an existing canvas doc
 

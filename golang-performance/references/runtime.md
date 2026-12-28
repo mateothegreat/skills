@@ -28,9 +28,9 @@ Runtime settings control garbage collection frequency, memory limits, CPU schedu
 Controls the heap growth ratio that triggers the next GC cycle. `GOGC=100` means GC runs when the heap doubles since the last collection. Higher values reduce GC frequency but use more memory:
 
 ```bash
-GOGC=50  ./myapp  # latency-sensitive: more frequent, shorter GC pauses
-GOGC=200 ./myapp  # throughput-oriented: less frequent GC, more memory used
-GOGC=off ./myapp  # disable GC entirely (testing only!)
+GOGC=50 ./myapp  # latency-sensitive: more frequent, shorter GC pauses
+GOGC=200 ./myapp # throughput-oriented: less frequent GC, more memory used
+GOGC=off ./myapp # disable GC entirely (testing only!)
 ```
 
 ### GOMEMLIMIT (Go 1.19+)
@@ -80,7 +80,7 @@ GODEBUG=gctrace=1 ./myapp 2>&1 | head -20
 
 Sample output:
 
-```
+```text
 gc 5 @1.234s 2%: 0.012+12+0.9 ms clock, 0.25+8.9/20+18 ms cpu, 45->92->50 MB, 200 MB goal, 8 P
 ```
 
@@ -160,7 +160,7 @@ func main() {
 
 ```bash
 GOMAXPROCS=2 ./myapp
-GODEBUG=updatemaxprocs=0 ./myapp  # disable dynamic updates (Go 1.25+)
+GODEBUG=updatemaxprocs=0 ./myapp # disable dynamic updates (Go 1.25+)
 ```
 
 **Known limitations (Go 1.25)**: cgroup v1 on certain systems (Oracle OCPUs) may not properly detect Kubernetes CPU limits. Manually set `GOMAXPROCS` as a workaround in these cases.
@@ -176,7 +176,7 @@ Go 1.21+ supports PGO — the compiler uses a production CPU profile to make bet
 1. Collect a production CPU profile (30+ seconds of representative load):
 
    ```bash
-   curl http://localhost:6060/debug/pprof/profile?seconds=60 > cpu.pprof
+   curl http://localhost:6060/debug/pprof/profile?seconds=60 >cpu.pprof
    ```
 
 2. Place as `default.pgo` in the main package directory:

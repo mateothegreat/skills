@@ -90,7 +90,7 @@ logging:
 
 For complex applications, document architectural decisions in `docs/architecture/`:
 
-```
+```text
 docs/
   architecture/
     0001-use-postgres-as-primary-store.md

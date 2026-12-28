@@ -76,6 +76,7 @@ operator. Apply these rules to every `agent-sdk` command, in every skill.
 - List commands return 20 items by default. Pass `--limit <n>` (1 to 100)
   for fewer. To read the next page, pass `--page-token <nextPageToken>`.
   Stop when `nextPageToken` is `null`.
+
 - Pass `--fields` with dot paths to keep only what you need:
 
   ```bash
@@ -87,8 +88,10 @@ operator. Apply these rules to every `agent-sdk` command, in every skill.
 
 - `agent-sdk deployment get <slug> --json` can contain credentials. Always pass
   `--fields`, for example `--fields status,lastError`.
+
 - `agent-sdk logs` follows until it is stopped. Pass `--once` to read the
   current buffer and exit.
+
 - A session trajectory can be large. Pass `--fields`, or write the raw
   trace to a file with `--trace <file.ndjson>` and read only what you need.
 
@@ -120,11 +123,12 @@ operator. Apply these rules to every `agent-sdk` command, in every skill.
 - Never put a secret value in argv. Pipe it on stdin:
 
   ```bash
-  printf %s "$VALUE" | agent-sdk secret set <slug> NAME
+  printf %s "$VALUE" | agent-sdk secret set <slug >NAME
   ```
 
 - Do not pass `--from-argv`. Shell history and captured terminals keep
   argv.
+
 - Never print a secret value, an API key, or the alias token that the
   first deploy of a slug prints. `agent-sdk secret list` shows names only.
 

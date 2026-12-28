@@ -29,7 +29,7 @@ Package names SHOULD be **singular**, not plural — `net/url` not `net/urls`, `
 
 Directory names SHOULD **match the package name** when possible. Multi-word directories use **hyphens**, but since package names cannot contain hyphens, the package drops them.
 
-```
+```text
 // Good — directory matches package
 httputil/          → package httputil
 middleware/        → package middleware
@@ -63,7 +63,7 @@ Package names SHOULD NOT duplicate exported names — users see `bufio.Reader`, 
 
 File names MUST be **lowercase** with words separated by **underscores**.
 
-```
+```text
 user_handler.go
 string_converter.go
 http_client_test.go

@@ -1,11 +1,15 @@
 # Host catalog
+
 This file is the closed lookup for host-provided names.
 If a host token, class, icon, or behavior is absent, the host does not provide it.
 Every host-provided class starts with `vis-`. Use these classes before custom CSS, and do not redefine them.
 A root-scoped custom selector is valid only when the fragment defines it.
 Scope custom SVG rules to `svg.vis-chart` or the custom diagram ID or class. Never target every descendant `svg` in a root that can contain Lucide icons.
+
 ## Tokens
+
 Only these custom properties are public author tokens:
+
 - Base: `--background`, `--foreground`
 - Card: `--card`, `--card-foreground`
 - Primary: `--primary`, `--primary-foreground`
@@ -15,12 +19,18 @@ Only these custom properties are public author tokens:
 - Border: `--border`
 - Palette: `--brown`, `--red`, `--orange`, `--yellow`, `--green`
 - Palette: `--cyan`, `--blue`, `--purple`, `--magenta`
+
 ## Internal implementation tokens
+
 All other custom properties are internal. Do not use them in fragment CSS.
+
 ## Styled elements
+
 - `a`; `h1`–`h6`; `p`; `ul` and `ol` through three levels; inline `code`
 - `small`, `b`, `strong`, `th`, `hr`, `svg`
+
 ## Classes
+
 - Layout: `.vis-section-stack`, `.vis-grid`, `.vis-row`, `.vis-column`, `.vis-center`
 - Surfaces: `.vis-card`, `.vis-card-footer`, `.vis-category-surface`, `.vis-stat-card`, `.vis-stat-label`, `.vis-stat-value`, `.vis-chart-figure`
 - Text: `.vis-text-small`, `.vis-text-muted`, `.vis-text-tertiary`, `.vis-text-warning`, `.vis-text-destructive`, `.vis-chart-text`
@@ -39,8 +49,11 @@ All other custom properties are internal. Do not use them in fragment CSS.
 - Code: `.vis-snippet`, `.vis-snippet-prompt`, `.vis-code-block`
 Class structures, element restrictions, and behavior are in the selected recipe file.
 `--value` is a `.vis-gauge` parameter from `0` through `100`, not a global color token.
+
 ## Tone compatibility
+
 Tone classes are component modifiers. They are not container or layout classes.
+
 - `.vis-accent`, `.vis-success`, `.vis-warn`, `.vis-danger`: compatible with `.vis-badge`, `.vis-alert`, `.vis-status`, `.vis-gauge`, and chart tones.
 - `.vis-inverted`: compatible with `.vis-badge`.
 - `.vis-fg`, `.vis-fg-60`, `.vis-fg-30`: compatible with chart `.vis-mark`, `.vis-label`, and `.vis-swatch`.
@@ -49,7 +62,9 @@ Tone classes are component modifiers. They are not container or layout classes.
 - `.vis-cyan`, `.vis-blue`, `.vis-purple`, `.vis-magenta`: compatible with `.vis-category-surface`, chart `.vis-mark`, `.vis-label`, and `.vis-swatch`.
 - `.vis-tone-secondary`, `.vis-tone-tertiary`: compatible with chart `.vis-mark`, `.vis-label`, and `.vis-swatch` that also has a palette or semantic tone class. Use them for lighter or darker fills of one series, not to tell line series apart.
 Use semantic tones only for the named meaning.
+
 ## Host data attributes
+
 - `data-tooltip="text"`: adds a host tooltip to its element.
 - `data-tooltip-label="text"` with `data-tooltip-value="text"`: formats the host tooltip as one label-value row.
 - `data-lucide="name"`: hydrates an approved icon name inside `<i aria-hidden="true">`.

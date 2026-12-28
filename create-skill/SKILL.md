@@ -4,6 +4,7 @@ description: >-
   Create Codex Agent Skills. Use when authoring a new skill or asking about
   SKILL.md structure.
 ---
+
 # Creating Skills in Codex
 
 This skill guides you through creating effective Agent Skills for Codex. Skills are markdown files that teach the agent how to perform specific tasks: reviewing PRs using team standards, generating commit messages in a preferred format, querying database schemas, or any specialized workflow.
@@ -31,7 +32,7 @@ If you have previous conversation context, infer the skill from what was discuss
 
 If you need clarification, use the AskQuestion tool when available:
 
-```
+```text
 Example AskQuestion usage:
 - "Where should this skill be stored?" with options like ["Personal (my user Agent Store)", "Project (.cursor/skills/)"]
 - "Should this skill include executable scripts?" with options like ["Yes", "No"]
@@ -47,7 +48,7 @@ If the AskQuestion tool is not available, ask these questions conversationally.
 
 Skills are stored as directories containing a `SKILL.md` file:
 
-```
+```text
 skill-name/
 ├── SKILL.md              # Required - main instructions
 ├── reference.md          # Optional - detailed documentation
@@ -147,11 +148,13 @@ The context window is shared with conversation history, other skills, and reques
 **Default assumption**: The agent is already very smart. Only add context it doesn't already have.
 
 Challenge each piece of information:
+
 - "Does the agent really need this explanation?"
 - "Can I assume the agent knows this?"
 - "Does this paragraph justify its token cost?"
 
 **Good (concise)**:
+
 ```markdown
 ## Extract PDF text
 
@@ -166,6 +169,7 @@ with pdfplumber.open("file.pdf") as pdf:
 ```
 
 **Bad (verbose)**:
+
 ```markdown
 ## Extract PDF text
 
@@ -323,6 +327,7 @@ For quality-critical tasks, implement validation loops:
 ## Utility Scripts
 
 Pre-made scripts offer advantages over generated code:
+
 - More reliable than generated code
 - Save tokens (no code in context)
 - Save time (no code generation)
@@ -350,10 +355,12 @@ Make clear whether the agent should **execute** the script (most common) or **re
 ## Anti-Patterns to Avoid
 
 ### 1. Windows-Style Paths
+
 - ✅ Use: `scripts/helper.py`
 - ❌ Avoid: `scripts\helper.py`
 
 ### 2. Too Many Options
+
 ```markdown
 # Bad - confusing
 "You can use pypdf, or pdfplumber, or PyMuPDF, or..."
@@ -364,6 +371,7 @@ For scanned PDFs requiring OCR, use pdf2image with pytesseract instead."
 ```
 
 ### 3. Time-Sensitive Information
+
 ```markdown
 # Bad - will become outdated
 "If you're doing this before August 2025, use the old API."
@@ -380,11 +388,14 @@ Use the v2 API endpoint.
 ```
 
 ### 4. Inconsistent Terminology
+
 Choose one term and use it throughout:
+
 - ✅ Always "API endpoint" (not mixing "URL", "route", "path")
 - ✅ Always "field" (not mixing "box", "element", "control")
 
 ### 5. Vague Skill Names
+
 - ✅ Good: `processing-pdfs`, `analyzing-spreadsheets`
 - ❌ Avoid: `helper`, `utils`, `tools`
 
@@ -397,6 +408,7 @@ When helping a user create a skill, follow this process:
 ### Phase 1: Discovery
 
 Gather information about:
+
 1. The skill's purpose and primary use case
 2. Storage location (personal vs project)
 3. Trigger scenarios
@@ -434,7 +446,8 @@ If you have access to the AskQuestion tool, use it for efficient structured gath
 Here's a complete example of a well-structured skill:
 
 **Directory structure:**
-```
+
+```text
 code-review/
 ├── SKILL.md
 ├── STANDARDS.md
@@ -442,6 +455,7 @@ code-review/
 ```
 
 **SKILL.md:**
+
 ```markdown
 ---
 name: code-review
@@ -488,6 +502,7 @@ Format feedback as:
 Before finalizing a skill, verify:
 
 ### Core Quality
+
 - [ ] Description is specific and includes key terms
 - [ ] Description includes both WHAT and WHEN
 - [ ] Written in third person
@@ -496,12 +511,14 @@ Before finalizing a skill, verify:
 - [ ] Examples are concrete, not abstract
 
 ### Structure
+
 - [ ] File references are one level deep
 - [ ] Progressive disclosure used appropriately
 - [ ] Workflows have clear steps
 - [ ] No time-sensitive information
 
 ### If Including Scripts
+
 - [ ] Scripts solve problems rather than punt
 - [ ] Required packages are documented
 - [ ] Error handling is explicit and helpful

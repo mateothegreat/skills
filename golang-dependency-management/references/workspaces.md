@@ -13,10 +13,10 @@
 ## Workspace Commands
 
 ```bash
-go work init                    # Initialize workspace
-go work use ./services/auth     # Add module to workspace
-go work use -rm ./old-module    # Remove module from workspace
-go work sync                    # Sync workspace with module changes
+go work init                 # Initialize workspace
+go work use ./services/auth  # Add module to workspace
+go work use -rm ./old-module # Remove module from workspace
+go work sync                 # Sync workspace with module changes
 ```
 
 ## Key Points

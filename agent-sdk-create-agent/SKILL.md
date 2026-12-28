@@ -10,6 +10,7 @@ environments:
   - cloud
   - local
 ---
+
 # Create an Agent SDK agent
 
 1. **Sign in (local only).** In a local terminal, run `npx --yes "@grok/agent-sdk@0.8.4" whoami`
@@ -30,11 +31,11 @@ Read `~/.cursor/skills-cursor/agent-sdk-framework-map/SKILL.md` if you have not.
 
 If a linked skill is not available, read its docs page instead:
 
-- `agent-sdk-framework-map`: https://cursor.com/docs/agent-sdk/reference/project-layout
-- `agent-sdk-hillclimb`: https://cursor.com/docs/agent-sdk/hillclimbing
-- `agent-sdk-evals`: https://cursor.com/docs/agent-sdk/evals
-- `agent-sdk-setup-slack`: https://cursor.com/docs/agent-sdk/guides/slack
-- `agent-sdk-github`: https://cursor.com/docs/agent-sdk/guides/github
+- `agent-sdk-framework-map`: <https://cursor.com/docs/agent-sdk/reference/project-layout>
+- `agent-sdk-hillclimb`: <https://cursor.com/docs/agent-sdk/hillclimbing>
+- `agent-sdk-evals`: <https://cursor.com/docs/agent-sdk/evals>
+- `agent-sdk-setup-slack`: <https://cursor.com/docs/agent-sdk/guides/slack>
+- `agent-sdk-github`: <https://cursor.com/docs/agent-sdk/guides/github>
 
 ## Interview
 

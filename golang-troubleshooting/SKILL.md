@@ -53,7 +53,7 @@ When the user reports a bug, crash, performance problem, or unexpected behavior 
 
 ## Quick Decision Tree
 
-```
+```text
 WHAT ARE YOU SEEING?
 
 "Build won't compile"

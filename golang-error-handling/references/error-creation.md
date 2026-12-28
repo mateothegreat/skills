@@ -55,7 +55,7 @@ return fmt.Errorf("fetching user: %w", err)
 
 When errors are wrapped through multiple layers, each layer adds its own prefix. The result reads like a chain:
 
-```
+```text
 creating order: charging card: connecting to payment gateway: connection refused
 ```
 

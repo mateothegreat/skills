@@ -18,13 +18,13 @@ Cobra generates shell completion scripts for bash, zsh, fish, and PowerShell aut
 Cobra registers a `completion` subcommand automatically:
 
 ```bash
-myapp completion bash   # generate bash script
-myapp completion zsh    # generate zsh script
-myapp completion fish   # generate fish script
+myapp completion bash # generate bash script
+myapp completion zsh  # generate zsh script
+myapp completion fish # generate fish script
 myapp completion powershell
 
 # Install (example for zsh):
-myapp completion zsh > "${fpath[1]}/_myapp"
+myapp completion zsh >"${fpath[1]}/_myapp"
 ```
 
 ## ShellCompDirective

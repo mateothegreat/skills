@@ -8,6 +8,7 @@ description: >-
 disabled-environments:
   - cloud
 ---
+
 # origin — set up and repair the origin CLI
 
 Codex hosts git repositories at `origin.cursor.com`. The `origin` CLI

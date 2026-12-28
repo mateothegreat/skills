@@ -76,7 +76,7 @@ package mypackage_test
 
 Name the test file after the source file it tests, not after the function or method under test. Go's convention is one test file per source file (`foo.go` -> `foo_test.go`), because tools (`go test`, coverage reports, IDE "jump to test" navigation, `gotests`) and reviewers all resolve tests by source file, not by symbol. A source file usually declares several functions/methods; splitting its tests by symbol name scatters them across many files and breaks that file-to-file mapping.
 
-```
+```text
 // ✓ Good — one test file per source file
 helloworld.go       -> helloworld_test.go   // contains TestHelloWorld, TestAbcd, TestXyz, ...
 
@@ -407,18 +407,18 @@ Many test best practices are enforced automatically by linters: `thelper`, `para
 ## Quick Reference
 
 ```bash
-go test ./...                          # all tests
-go test -run TestName ./...            # specific test by exact name
-go test -run TestName/subtest ./...    # subtests within a test
-go test -run 'Test(Add|Sub)' ./...     # multiple tests (regexp OR)
-go test -run 'Test[A-Z]' ./...         # tests starting with capital letter
-go test -run 'TestUser.*' ./...        # tests matching prefix
-go test -run '.*Validation.*' ./...    # tests containing substring
-go test -run TestName/. ./...          # all subtests of TestName
+go test ./...                            # all tests
+go test -run TestName ./...              # specific test by exact name
+go test -run TestName/subtest ./...      # subtests within a test
+go test -run 'Test(Add|Sub)' ./...       # multiple tests (regexp OR)
+go test -run 'Test[A-Z]' ./...           # tests starting with capital letter
+go test -run 'TestUser.*' ./...          # tests matching prefix
+go test -run '.*Validation.*' ./...      # tests containing substring
+go test -run TestName/. ./...            # all subtests of TestName
 go test -run '/(unit|integration)' ./... # filter by subtest name
-go test -race ./...                    # race detection
-go test -cover ./...                   # coverage summary
-go test -bench=. -benchmem ./...       # benchmarks
-go test -fuzz=FuzzName ./...           # fuzzing
-go test -tags=integration ./...        # integration tests
+go test -race ./...                      # race detection
+go test -cover ./...                     # coverage summary
+go test -bench=. -benchmem ./...         # benchmarks
+go test -fuzz=FuzzName ./...             # fuzzing
+go test -tags=integration ./...          # integration tests
 ```

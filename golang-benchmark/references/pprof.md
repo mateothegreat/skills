@@ -174,7 +174,7 @@ go tool pprof http://localhost:6060/debug/pprof/profile?seconds=30
 
 The first command to run. Shows functions ranked by the time (or allocations) spent in the function itself:
 
-```
+```text
 (pprof) top
 Showing nodes accounting for 4.2s, 84% of 5s total
       flat  flat%   sum%        cum   cum%
@@ -197,7 +197,7 @@ Showing nodes accounting for 4.2s, 84% of 5s total
 
 **Limiting output:**
 
-```
+```text
 (pprof) top 5              # show only top 5 functions
 (pprof) top -cum 10        # top 10 by cumulative time
 (pprof) top -flat 20       # top 20 by flat time (default sort)
@@ -207,7 +207,7 @@ Showing nodes accounting for 4.2s, 84% of 5s total
 
 Critical when `top` shows runtime functions (`runtime.mallocgc`, `runtime.memmove`, `runtime.scanobject`) dominating. These are symptoms, not causes. `top -cum` reveals which **application** functions trigger them:
 
-```
+```text
 (pprof) top -cum
       flat  flat%   sum%        cum   cum%
      0.40s  8.00%  8.00%      3.80s 76.00%  myapp/pkg/handler.HandleRequest
@@ -221,7 +221,7 @@ Now you can see that `HandleRequest` → `serializeResponse` → `json.Marshal` 
 
 Shows the source code of a function with per-line cost annotations. This is how you pinpoint the **exact line** causing the bottleneck:
 
-```
+```text
 (pprof) list serializeResponse
 Total: 5s
 ROUTINE ======================== myapp/pkg/handler.serializeResponse
@@ -243,7 +243,7 @@ ROUTINE ======================== myapp/pkg/handler.serializeResponse
 
 **Use `list` with a regex** to find all matching functions:
 
-```
+```text
 (pprof) list Parse.*       # all functions starting with Parse
 (pprof) list \.Handle      # all Handle methods across packages
 ```
@@ -252,7 +252,7 @@ ROUTINE ======================== myapp/pkg/handler.serializeResponse
 
 Shows who calls a function and what it calls — the one-hop neighborhood in the call graph. Use to trace the responsibility chain when a function appears hot but you're unsure whether the problem is upstream (too many calls) or downstream (expensive callees):
 
-```
+```text
 (pprof) peek json.Marshal
 Showing nodes accounting for 5s, 100% of 5s total
 ----------------------------------------------+-------------
@@ -272,7 +272,7 @@ Top section = callers (who calls json.Marshal). Bottom section = callees (what j
 
 Displays the full call tree with cumulative costs at each level. Useful when you need more context than `peek` provides:
 
-```
+```text
 (pprof) tree
      0.40s  8.00%  8.00%      3.80s 76.00%  myapp/pkg/handler.HandleRequest
               0.10s  myapp/pkg/handler.serializeResponse
@@ -286,7 +286,7 @@ Displays the full call tree with cumulative costs at each level. Useful when you
 
 Dumps all raw sample stack traces. Each stack trace shows what the program was doing at the moment it was sampled:
 
-```
+```text
 (pprof) traces
 -----------+-------------------------------------------------------
      bytes:  1.5MB
@@ -316,7 +316,7 @@ Use when the text commands don't reveal the full picture — the visual layout o
 
 Shows generated assembly with per-instruction cost. Use for micro-optimization: verifying SIMD instructions, bounds check elimination, or inlining at the instruction level:
 
-```
+```text
 (pprof) disasm Parse
 Total: 5s
 ROUTINE ======================== myapp/pkg/parser.Parse
@@ -331,7 +331,7 @@ ROUTINE ======================== myapp/pkg/parser.Parse
 
 Like `list` but opens the annotated source in a browser with color-coded cost highlighting. Each line is shaded from white (no cost) to red (hot). More visually immediate than the text version:
 
-```
+```text
 (pprof) weblist serializeResponse
 ```
 
@@ -348,7 +348,7 @@ pprof.Do(ctx, labels, func(ctx context.Context) {
 })
 ```
 
-```
+```text
 (pprof) tags
 request_type: api (85%), batch (15%)
 endpoint: /users (40%), /orders (35%), /products (25%)
@@ -358,7 +358,7 @@ endpoint: /users (40%), /orders (35%), /products (25%)
 
 Group the profile data by tag values, creating a virtual call tree rooted on tag names:
 
-```
+```text
 (pprof) tagroot request_type    # group everything by request_type first
 (pprof) top                     # now shows breakdown per request_type
 (pprof) tagleaf endpoint        # add endpoint as leaf grouping
@@ -370,7 +370,7 @@ Useful for multi-tenant profiling or breaking down by request type without code 
 
 Changes how samples are aggregated:
 
-```
+```text
 (pprof) granularity=functions    # default — group by function name
 (pprof) granularity=filefunctions # group by file:function
 (pprof) granularity=files        # group by file only
@@ -382,7 +382,7 @@ Changes how samples are aggregated:
 
 ### `sort` — change sort order
 
-```
+```text
 (pprof) sort=flat     # sort by flat time (default for top)
 (pprof) sort=cum      # sort by cumulative time (same as top -cum)
 ```
@@ -391,7 +391,7 @@ Changes how samples are aggregated:
 
 Similar to `list` but searches all functions matching a pattern and shows their annotated source:
 
-```
+```text
 (pprof) source handler   # show annotated source for all functions matching "handler"
 ```
 
@@ -399,7 +399,7 @@ Similar to `list` but searches all functions matching a pattern and shows their 
 
 Narrow the analysis to specific functions or exclude noise. These are stateful — they persist across commands until explicitly cleared:
 
-```
+```text
 (pprof) focus=myapp            # only show call paths that pass through "myapp"
 (pprof) ignore=runtime         # remove runtime functions from display
 (pprof) hide=testing           # hide testing framework noise from graphs
@@ -417,7 +417,7 @@ Narrow the analysis to specific functions or exclude noise. These are stateful �
 
 **Clear all filters:**
 
-```
+```text
 (pprof) reset
 ```
 
@@ -425,7 +425,7 @@ Narrow the analysis to specific functions or exclude noise. These are stateful �
 
 When comparing two profiles with `-base`, values are deltas by default. `normalize` scales the base profile to match the total of the main profile, making ratios comparable even if run durations differ:
 
-```
+```text
 (pprof) normalize
 ```
 
@@ -433,7 +433,7 @@ When comparing two profiles with `-base`, values are deltas by default. `normali
 
 Heap profiles contain multiple metrics (alloc_objects, alloc_space, inuse_objects, inuse_space). Switch between them without reloading:
 
-```
+```text
 (pprof) sample_index=alloc_objects
 (pprof) top                       # now shows allocation counts
 (pprof) sample_index=inuse_space
@@ -442,7 +442,7 @@ Heap profiles contain multiple metrics (alloc_objects, alloc_space, inuse_object
 
 ### `unit` — change display units
 
-```
+```text
 (pprof) unit=ms         # display time in milliseconds
 (pprof) unit=seconds    # display in seconds
 (pprof) unit=MB         # display memory in megabytes
@@ -453,7 +453,7 @@ Heap profiles contain multiple metrics (alloc_objects, alloc_space, inuse_object
 
 Exports the profile in callgrind format, which can be opened in KCachegrind or QCachegrind for advanced visualization:
 
-```
+```text
 (pprof) callgrind
 Generating report in callgrind format
 ```
@@ -462,13 +462,13 @@ Generating report in callgrind format
 
 Save the current profile (after filtering) in protobuf format for sharing or later analysis:
 
-```
+```text
 (pprof) proto > filtered.pb.gz
 ```
 
 ### `help` — list all commands
 
-```
+```text
 (pprof) help             # full command list with descriptions
 (pprof) help top         # detailed help for a specific command
 ```
@@ -477,7 +477,7 @@ Save the current profile (after filtering) in protobuf format for sharing or lat
 
 Hides all frames above the first matching function. Useful when you're only interested in a specific subsystem and want to remove framework/routing noise above it:
 
-```
+```text
 (pprof) show_from=handler.Handle   # start the graph from Handle, hide all callers above
 ```
 
@@ -485,7 +485,7 @@ Hides all frames above the first matching function. Useful when you're only inte
 
 Attributes inlined functions to their first out-of-line caller. Useful when inlined functions create confusing call chains in the graph:
 
-```
+```text
 (pprof) noinlines
 ```
 
@@ -528,28 +528,28 @@ go tool pprof -text cpu.prof
 
 ```bash
 # SVG call graph (viewable in any browser, no graphviz server needed)
-go tool pprof -svg cpu.prof > cpu.svg
+go tool pprof -svg cpu.prof >cpu.svg
 
 # SVG of only the subgraph matching a regex
-go tool pprof -svg -focus=handler cpu.prof > handler.svg
+go tool pprof -svg -focus=handler cpu.prof >handler.svg
 
 # PDF call graph
-go tool pprof -pdf cpu.prof > cpu.pdf
+go tool pprof -pdf cpu.prof >cpu.pdf
 
 # PNG call graph
-go tool pprof -png cpu.prof > cpu.png
+go tool pprof -png cpu.prof >cpu.png
 
 # GIF call graph
-go tool pprof -gif cpu.prof > cpu.gif
+go tool pprof -gif cpu.prof >cpu.gif
 
 # DOT format (for custom graphviz processing: dot -Tsvg cpu.dot > cpu.svg)
-go tool pprof -dot cpu.prof > cpu.dot
+go tool pprof -dot cpu.prof >cpu.dot
 
 # Callgrind format (open with KCachegrind / QCachegrind)
-go tool pprof -callgrind cpu.prof > cpu.callgrind
+go tool pprof -callgrind cpu.prof >cpu.callgrind
 
 # Save current profile (with filters applied) in protobuf format
-go tool pprof -proto -focus=handler cpu.prof > handler-only.pb.gz
+go tool pprof -proto -focus=handler cpu.prof >handler-only.pb.gz
 
 # Annotated source in browser with color-coded cost per line
 go tool pprof -weblist=serializeResponse cpu.prof
@@ -568,7 +568,7 @@ go tool pprof -ignore=runtime -top cpu.prof
 go tool pprof -show=handler -top cpu.prof
 
 # Hide: hide matching functions from display (does not change cost accounting)
-go tool pprof -hide=testing -svg cpu.prof > clean.svg
+go tool pprof -hide=testing -svg cpu.prof >clean.svg
 
 # Show_from: trim all frames above the first match — hides framework/routing callers
 go tool pprof -show_from=handler.Handle -top cpu.prof
@@ -599,8 +599,8 @@ go tool pprof -tagroot=request_type -top cpu.prof
 go tool pprof -tagleaf=endpoint -top cpu.prof
 
 # Show/hide tags as annotations in graph output
-go tool pprof -tagshow=endpoint -svg cpu.prof > tagged.svg
-go tool pprof -taghide=thread_id -svg cpu.prof > clean.svg
+go tool pprof -tagshow=endpoint -svg cpu.prof >tagged.svg
+go tool pprof -taghide=thread_id -svg cpu.prof >clean.svg
 ```
 
 **Granularity and display control:**
@@ -622,10 +622,10 @@ go tool pprof -granularity=addresses -top cpu.prof
 go tool pprof -unit=ms -top cpu.prof
 
 # Edge/node fraction cutoffs — hide small contributions from graphs
-go tool pprof -edgefraction=0.01 -nodefraction=0.005 -svg cpu.prof > clean.svg
+go tool pprof -edgefraction=0.01 -nodefraction=0.005 -svg cpu.prof >clean.svg
 
 # Disable trimming — show the full graph including tiny nodes
-go tool pprof -trim=false -svg cpu.prof > full.svg
+go tool pprof -trim=false -svg cpu.prof >full.svg
 ```
 
 **Heap profile commands:**
@@ -647,7 +647,7 @@ go tool pprof -top -inuse_objects mem.prof
 go tool pprof -alloc_objects -list=Parse mem.prof
 
 # SVG call graph colored by allocation objects
-go tool pprof -alloc_objects -svg mem.prof > allocs.svg
+go tool pprof -alloc_objects -svg mem.prof >allocs.svg
 
 # Compare two heap snapshots — show only growth (memory leak detection)
 go tool pprof -top -base heap-baseline.prof heap-after.prof
@@ -656,7 +656,7 @@ go tool pprof -top -base heap-baseline.prof heap-after.prof
 go tool pprof -normalize -top -base heap-baseline.prof heap-after.prof
 
 # Diff as SVG — visualize what grew
-go tool pprof -base heap-baseline.prof -svg heap-after.prof > leak.svg
+go tool pprof -base heap-baseline.prof -svg heap-after.prof >leak.svg
 
 # Diff with annotated source for a specific function
 go tool pprof -base heap-baseline.prof -list=handleRequest heap-after.prof
@@ -669,7 +669,7 @@ go tool pprof -base heap-baseline.prof -list=handleRequest heap-after.prof
 go tool pprof http://localhost:6060/debug/pprof/profile?seconds=30
 
 # CPU profile — fetch and immediately generate SVG (no interactive mode)
-go tool pprof -svg http://localhost:6060/debug/pprof/profile?seconds=10 > cpu.svg
+go tool pprof -svg http://localhost:6060/debug/pprof/profile?seconds=10 >cpu.svg
 
 # CPU profile — fetch with a timeout
 go tool pprof -timeout=60 "http://localhost:6060/debug/pprof/profile?seconds=30"
@@ -721,7 +721,7 @@ go tool pprof -normalize -base heap-before.prof heap-after.prof
 go tool pprof -top -base cpu-before.prof cpu-after.prof
 
 # Diff as SVG graph
-go tool pprof -svg -base cpu-before.prof cpu-after.prof > diff.svg
+go tool pprof -svg -base cpu-before.prof cpu-after.prof >diff.svg
 ```
 
 **Web UI:**
@@ -812,12 +812,12 @@ Compare two heap profiles to isolate what grew between them:
 
 ```bash
 # Step 1: take a baseline snapshot
-curl http://localhost:6060/debug/pprof/heap > heap-baseline.prof
+curl http://localhost:6060/debug/pprof/heap >heap-baseline.prof
 
 # Step 2: wait for the suspected leak to accumulate (minutes to hours)
 
 # Step 3: take a second snapshot
-curl http://localhost:6060/debug/pprof/heap > heap-after.prof
+curl http://localhost:6060/debug/pprof/heap >heap-after.prof
 
 # Step 4: diff — shows only what grew between the two snapshots
 go tool pprof -base heap-baseline.prof heap-after.prof

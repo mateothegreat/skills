@@ -10,6 +10,7 @@ metadata:
 disabled-environments:
   - cloud
 ---
+
 # Updating Codex Settings
 
 This skill guides you through modifying Codex/VSCode user settings. Use this when you want to change editor settings, preferences, configuration, themes, keybindings, or any `settings.json` values.
@@ -41,6 +42,7 @@ const settingsPath = "~/Library/Application Support/Codex/User/settings.json";
 ### Step 2: Identify the Setting to Change
 
 Common setting categories:
+
 - **Editor**: `editor.fontSize`, `editor.tabSize`, `editor.wordWrap`, `editor.formatOnSave`
 - **Workbench**: `workbench.colorTheme`, `workbench.iconTheme`, `workbench.sideBar.location`
 - **Files**: `files.autoSave`, `files.exclude`, `files.associations`
@@ -50,6 +52,7 @@ Common setting categories:
 ### Step 3: Update the Setting
 
 When modifying settings.json:
+
 1. Parse the existing JSON (handle comments - VSCode settings support JSON with comments)
 2. Add or update the requested setting
 3. Preserve all other existing settings

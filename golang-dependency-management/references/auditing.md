@@ -17,8 +17,8 @@ With `go 1.17` or higher in `go.mod`, Go prunes the module graph: transitive dep
 ### Upgrading With or Without Test Dependencies
 
 ```bash
-go get -u ./...       # Upgrade deps, EXCLUDING test-only deps
-go get -u -t ./...    # Upgrade deps, INCLUDING test-only deps
+go get -u ./...    # Upgrade deps, EXCLUDING test-only deps
+go get -u -t ./... # Upgrade deps, INCLUDING test-only deps
 ```
 
 ### Impact on Binary Size
@@ -71,8 +71,8 @@ Output columns: MODULE, CURRENT version, WANTED (latest minor/patch), LATEST (la
 `jondot/goweight` lists every package linked into the binary sorted by size contribution. It helps identify bloated dependencies and evaluate whether a lighter alternative exists.
 
 ```bash
-goweight          # Sort by size
-goweight --json   # JSON output for CI tracking
+goweight        # Sort by size
+goweight --json # JSON output for CI tracking
 ```
 
 **Modern alternative**: [go-size-analyzer](https://github.com/Zxilly/go-size-analyzer) (`gsa`) supports ELF, Mach-O, PE, and WebAssembly formats with interactive HTML/SVG visualization:

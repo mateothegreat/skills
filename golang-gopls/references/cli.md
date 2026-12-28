@@ -144,7 +144,7 @@ gopls licenses
 
 Passed to `-kind` on `codeaction` (comma-separated, hierarchical — `refactor` matches all `refactor.*`):
 
-```
+```text
 gopls.doc.features
 quickfix
 refactor

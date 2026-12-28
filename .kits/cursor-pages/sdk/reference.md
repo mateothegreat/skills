@@ -1,8 +1,10 @@
 # cursor/pages kit reference (generated from the served declarations)
+
 Import everything from `cursor/pages`. Components are listed as `<Name> { props }`; `?` marks an optional prop. A note after `—` is a rule for using that component. Shared types follow the components that use them.
 React re-exports: types ChangeEvent, CSSProperties, FocusEvent, FormEvent, KeyboardEvent, MouseEvent, PointerEvent, ReactNode, RefObject, SyntheticEvent; Fragment, useCallback, useEffect, useMemo, useReducer, useRef, useState.
 
 ## Page, text, lists, table, links
+
 <Callout> { lead?: string; tone?: CalloutTone; children?: ReactNode }
 <Checklist> { items: ChecklistItem[] } — Shows recorded status (`done`), as of when the page was written; the viewer cannot tick an item. Say so in copy ("status as of…"), and update the page when a status changes.
 <Page> { title: string; summary?: string; sources?: string[]; width?: PageWidth; lang?: string; palette?: string[]; children?: ReactNode } — A page in Japanese, Chinese or Korean sets `lang` (`ja`, `zh-Hans`, `zh-Hant`, `ko`) so its Han characters take that language's shapes.
@@ -20,6 +22,7 @@ TableOfContentsItem { label: string; id?: string; depth?: number }
 PageWidth = "column" | "wide" | "full"
 
 ## Quote, divider, code block, properties, pros and cons, status
+
 <Quote> { children?: ReactNode; cite?: string }
 <Divider> {}
 <CodeBlock> { children: string; language?: string; maxHeight?: number }
@@ -30,12 +33,14 @@ PropertyItem { label: string; value: ReactNode }
 StatusTone = "success" | "warning" | "danger" | "accent" | "neutral"
 
 ## People
+
 <Avatar> { name: string; size?: AvatarSize; neutral?: boolean } — Alone on a card or in a cell; several people are an `AvatarStack`.
 <AvatarStack> { people: AvatarPerson[]; max?: number; size?: AvatarSize; label?: string } — Also a `Table` cell; one person is an `Avatar`.
 AvatarPerson { name: string }
 AvatarSize = 24 | 28 | 32
 
 ## Layout, view switching, headline figures
+
 <Grid> { columns?: GridColumns; joined?: boolean; plain?: boolean; children?: ReactNode }
 <Metrics> { metrics: Metric[] }
 <Segmented<T extends string = string>> { options: (T | SegmentedOption<T>)[]; value: T; onChange: (value: T) => void }
@@ -44,6 +49,7 @@ Metric { value: number | string; label: string; detail?: string; tone?: Tone }
 SegmentedOption<T extends string = string> { value: T; label: string; count?: number }
 
 ## Controls
+
 <Button> { label: string; onClick: () => unknown; variant?: ButtonVariant; disabled?: boolean; icon?: "arrow-up" | "calendar" | "play" | "plus" | "refresh" }
 <Checkbox> { label?: string; value: boolean; disabled?: boolean } — Shows recorded status; the viewer cannot tick it. Phrase copy as status ("as of…"), and edit the page when it changes.
 <Input> { label?: string; value: string; onChange: (value: string) => void; placeholder?: string; type?: "text" | "number"; action?: ButtonProps }
@@ -53,12 +59,14 @@ ButtonVariant = "primary" | "quiet"
 SelectOption<T extends string = string> { value: T; label: string }
 
 ## Controls that stay on screen
+
 <BackToTop> { label?: string }
 <Floating> { edge?: FloatingEdge; align?: FloatingAlign; bar?: boolean; children?: ReactNode } — Last in the `Page`. Pins to the visible screen where the page is read, including the phone, where a hand-written `position: fixed` or `sticky` does not reach the screen. `bar` only with controls that are always shown.
 FloatingAlign = "start" | "center" | "end"
 FloatingEdge = "top" | "bottom"
 
 ## Charts
+
 <Bars> { bars: Bar[]; emphasis?: number | "none" }
 <Columns> { points: ColumnPoint[]; emphasis?: number | "none" }
 <LineChart> { points: LinePoint[]; ceiling: number; floor?: number; unit?: string; format?: (value: number) => string; lines?: LineSeries[]; secondary?: { label: string; values: number[] }; labels?: [string, string?]; annotations?: LineAnnotation[]; legend?: boolean } — Draws its own legend from `labels` and `lines`; add no `Legend` to it (`legend={false}` turns it off).
@@ -76,24 +84,28 @@ StackedBar { label: string; values: number[]; display?: string }
 CalendarDay { date: string; value: number }
 
 ## Series charts and legend
+
 <ColumnSeries> { labels: string[]; series: ColumnSeriesEntry[]; stacked?: boolean; ceiling?: number; unit?: string; format?: (value: number) => string; reference?: ReferenceLine; legend?: boolean } — Draws its own legend; add no `Legend` to it (`legend={false}` turns it off).
 <Legend> { names: string[]; comparison?: number[]; dots?: boolean } — Only above a custom visual; `ColumnSeries`, `LineChart`, and `Pie` draw their own.
 ColumnSeriesEntry { name: string; values: number[] }
 ReferenceLine { value: number; label: string }
 
 ## Scatter
+
 <Scatter> { points: ScatterPoint[]; x?: ScatterAxis; y?: ScatterAxis; size?: ScatterMeasure; trend?: boolean; legend?: boolean } — Draws its own legend from the dots' `series`; add no `Legend` to it (`legend={false}` turns it off).
 ScatterAxis extends ScatterMeasure { floor?: number; ceiling?: number }
 ScatterMeasure { name?: string; unit?: string; format?: (value: number) => string }
 ScatterPoint { x: number; y: number; label?: string; size?: number; series?: string }
 
 ## Calendar
+
 <DayView> { start: number; end: number; events: DayEvent[]; mark?: { at: number; label: string } }
 <MonthView> { month: string; events: MonthEvent[]; today?: string }
 DayEvent { start: number; end: number; title: string; flag?: boolean; free?: boolean; selected?: boolean }
 MonthEvent { date: string; title: string }
 
 ## Diagram, sequence, matrix, Venn, and flow / dependency layout
+
 <Diagram> { nodes: DiagramNode[]; edges: DiagramEdge[]; direction?: "horizontal" | "vertical" }
 <Sequence> { actors: SequenceActor[]; messages: SequenceRow[] }
 <Matrix2x2> { axes: MatrixAxes; quadrants?: [string, string, string, string]; points: MatrixPoint[] }
@@ -116,6 +128,7 @@ DAGLayoutRank { rank: number; x: number; y: number; width: number; height: numbe
 DAGLayoutResult { nodes: DAGLayoutNode[]; edges: DAGLayoutEdge[]; ranks: DAGLayoutRank[]; direction: "vertical" | "horizontal"; width: number; height: number }
 
 ## Display math
+
 <Equation> { label?: string; children?: ReactNode } — Display math only; a formula inside a sentence stays Unicode in `Text`. `label` is an equation number such as `"(1)"`, only when the text cites it; never a name. `Paren` around a fraction, root, or sum; plain `(` `)` in a string otherwise.
 <Frac> { num: ReactNode; den: ReactNode }
 <Paren> { open?: string; close?: string; children?: ReactNode }
@@ -124,6 +137,7 @@ DAGLayoutResult { nodes: DAGLayoutNode[]; edges: DAGLayoutEdge[]; ranks: DAGLayo
 <Sum> { from?: ReactNode; to?: ReactNode; sign?: string }
 
 ## Theme
+
 useGrokTheme(): GrokTheme
 GrokDataViz { categorical: string[]; other: string; negative: string; singleSeriesRest: string; areaAlpha: string; bandAlpha: string; blueTint: string; blue5: string; sequential: string[]; diverging: string[] }
 GrokPalette { bg: { base: string; subtle: string; elevated: string }; text: { primary: string; secondary: string; tertiary: string; onColor: string; onPrimary: string; accent: string; success: string; warning: string; danger: string; accentDeep: string; successDeep: string; warningDeep: string; dangerDeep: string }; fill: { primary: string; primaryHover: string; secondary: string; secondaryHover: string; hover: string; pressed: string; accent: string; controlChecked: string; accentSubtle: string; successSubtle: string; warningSubtle: string; dangerSubtle: string }; border: { subtle: string; weak: string; default: string; strong: string; focus: string } }
@@ -132,6 +146,7 @@ GrokTheme extends GrokPalette { kind: "light" | "dark"; font: { family: string; 
 GrokWeightScale = { regular: 400 | 425; medium: 500; semibold: 600 }
 
 ## Code and diffs
+
 <DiffStats> { additions?: number; deletions?: number; style?: CSSProperties }
 <DiffView> { lines?: DiffLineData[]; path?: string; language?: string; showLineNumbers?: boolean; coloredLineNumbers?: boolean; showAccentStrip?: boolean; style?: CSSProperties }
 <Code> { children?: ReactNode; style?: CSSProperties }
@@ -139,6 +154,7 @@ DiffLineData = { type: DiffLineType; content: string; lineNumber?: number }
 DiffLineType = "added" | "removed" | "unchanged"
 
 ## Progress and tasks
+
 <UsageBar> { segments: UsageBarSegment[]; total: number; topLeftLabel?: ReactNode; topRightLabel?: ReactNode; style?: CSSProperties }
 <Swatch> { color: CursorPageCategory; style?: CSSProperties }
 <TodoList> { todos?: TodoItem[]; dimmedTodoIds?: ReadonlySet<string>; onTodoClick?: (todo: TodoItem) => void; style?: CSSProperties }
@@ -152,6 +168,7 @@ TodoStatus = "pending" | "in_progress" | "completed" | "cancelled"
 StatTone = "success" | "danger" | "warning" | "info"
 
 ## Host state and actions
+
 useCanvasAction(): (action: CanvasAction) => void
 useCanvasState<T>(key: string, defaultValue: T): [T, SetCanvasState<T>]
 CanvasAction = { type: "openAgent"; agentId: string } | { type: "newComposerChat"; userPrompt?: string } | { type: "openFile"; path: string; selection?: CanvasOpenFileSelection }
@@ -159,20 +176,24 @@ CanvasOpenFileSelection = { startLineNumber: number; startColumn?: number; endLi
 SetCanvasState<T> = (action: T | ((prev: T) => T)) => void
 
 ## Cursor page theme
+
 useCursorPageTheme(): CursorPageTheme
 CursorPageCategory = "gray" | "purple" | "green" | "yellow" | "cyan" | "pink" | "blue" | "orange" | "red"
 CursorPageDiffTones { insertedLine: string; removedLine: string; added: string; removed: string }
 CursorPageTheme extends GrokTheme { diff: CursorPageDiffTones; category: Readonly<Record<CursorPageCategory, string>> }
 
 ## calendar-week
+
 <WeekView> { week: string; start: number; end: number; events: WeekEvent[]; today?: string; now?: number }
 WeekEvent extends DayEvent { date: string }
 
 ## link-cards
+
 <LinkCards> { links: Link[]; numbered?: boolean }
 Link { title: string; site?: string; date?: string; href: string; mark?: string }
 
 ## lists
+
 <BulletList> { items: ListItem[]; marker?: ListMarker }
 <NumberedList> { items: ListItem[] }
 <Steps> { steps: Step[] }

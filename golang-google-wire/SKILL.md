@@ -187,8 +187,8 @@ Wire generates `wire_gen.go` (plain Go, committed, DO NOT EDIT). For a full exam
 ## Codegen Workflow
 
 ```bash
-wire ./...           # regenerate all injectors in the module
-wire check ./...     # validate graph without regenerating (fast CI check)
+wire ./...       # regenerate all injectors in the module
+wire check ./... # validate graph without regenerating (fast CI check)
 ```
 
 Run `wire ./...` after every constructor signature change. Add `//go:generate go run github.com/google/wire/cmd/wire` to injector files so `go generate ./...` also works. Commit `wire_gen.go` — it must stay in sync for CI builds.

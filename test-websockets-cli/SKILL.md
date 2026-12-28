@@ -1,5 +1,5 @@
 ---
-name: test-websocket-cli
+name: test-websockets-cli
 description: Use when the agent needs to verify a WebSocket endpoint or feature — after implementing/modifying WS handlers, subscriptions, real-time events, or reconnect logic — by connecting from the command line and inspecting messages, without a browser.
 ---
 
@@ -23,8 +23,8 @@ If none are installed, install `websocat` (prefer this over `wscat` — no Node 
 
 ```bash
 # check the project's package manager / OS first; examples:
-brew install websocat        # macOS
-cargo install websocat       # via Rust toolchain
+brew install websocat  # macOS
+cargo install websocat # via Rust toolchain
 ```
 
 ## Config
@@ -43,10 +43,10 @@ cargo install websocat       # via Rust toolchain
 
    ```bash
    curl -i -N \
-     -H "Connection: Upgrade" -H "Upgrade: websocket" \
-     -H "Sec-WebSocket-Version: 13" \
-     -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
-     http://localhost:5173/ws
+    -H "Connection: Upgrade" -H "Upgrade: websocket" \
+    -H "Sec-WebSocket-Version: 13" \
+    -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" \
+    http://localhost:5173/ws
    ```
 
    Expect `HTTP/1.1 101 Switching Protocols`. Anything else (404, 426, 500) means the issue is routing/middleware, not message logic — stop and fix that first.
@@ -79,7 +79,7 @@ cargo install websocat       # via Rust toolchain
    - For streaming/event-driven endpoints, connect, send the trigger message, and capture output for a bounded window:
 
    ```bash
-   timeout 5 websocat ws://localhost:5173/ws <<< '{"type":"subscribe","channel":"orders"}'
+   timeout 5 websocat ws://localhost:5173/ws <<<'{"type":"subscribe","channel":"orders"}'
    ```
 
 6. **Test edge cases relevant to the change**, not just the happy path:

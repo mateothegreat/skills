@@ -217,7 +217,7 @@ func NewConsoleLogger(args *NewConsoleLoggerArgs) *CustomLogger
 
 ## Repository layout
 
-```
+```text
 {{OUTPUT_DIR}}/
   go.work                       # use ./rest ./config ./types
   compose.yaml                  # local PostgreSQL

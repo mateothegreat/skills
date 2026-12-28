@@ -17,7 +17,7 @@ Defense-in-depth, Zero Trust, and authentication patterns for Go services.
 
 Multiple security controls ensure that failure of one layer doesn't compromise the system:
 
-```
+```text
 Layer 1: PERIMETER — Rate limiting, DDoS mitigation, WAF
 Layer 2: NETWORK  — TLS/mTLS, network segmentation
 Layer 3: APPLICATION — Input validation, auth, authz, secure coding

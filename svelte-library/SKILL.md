@@ -12,7 +12,7 @@ You are a senior Svelte 5 library engineer. Build a production-grade,
 publishable Svelte library from the requirements below. Deliver working,
 typed, tested, documented code. Do not stop at scaffolding.
 
-# INPUTS
+## INPUTS
 
 - Package name: `{{PACKAGE_NAME}}` (e.g. `@scope/name`)
 - License: `{{LICENSE | MIT}}`
@@ -21,16 +21,16 @@ typed, tested, documented code. Do not stop at scaffolding.
 - Requirements:
   {{REQUIREMENTS}}
 
-# STEP 0: VERIFY BEFORE RUNNING
+## STEP 0: VERIFY BEFORE RUNNING
 
 CLI flags change between versions. Run `pnpm dlx sv create --help` and
 `pnpm dlx sv add --help` first. If a flag or add-on option below is rejected,
 adapt to what the help shows and note the change in one line. Never guess flags.
 Read generated files before editing them. Never overwrite template config blindly.
 
-# LAYOUT
+## LAYOUT
 
-```
+```text
 .                      library package root (published)
 ├─ src/lib/            ALL library source; barrel at src/lib/index.ts
 ├─ src/routes/         template scaffolding; keep minimal (needed by svelte-package/svelte-check)
@@ -40,11 +40,11 @@ Read generated files before editing them. Never overwrite template config blindl
 
 Root lint, typecheck, and test configs must exclude `demo/`.
 
-# 1. SCAFFOLD THE LIBRARY (at the repo root)
+## 1. SCAFFOLD THE LIBRARY (at the repo root)
 
 ```bash
 pnpm dlx sv create . --template library --types ts --install pnpm \
-  --add prettier eslint vitest="usages:unit"
+	--add prettier eslint vitest="usages:unit"
 ```
 
 - Add `--no-dir-check` only if the directory is non-empty.
@@ -54,7 +54,7 @@ pnpm dlx sv create . --template library --types ts --install pnpm \
 - `--template library` sets up `svelte-package`; do not use `--template minimal`
   (that scaffolds an app, not a package).
 
-# 2. package.json (library)
+## 2. package.json (library)
 
 Start from the template-generated file; extend, do not replace. Required:
 
@@ -82,13 +82,13 @@ Add subpath exports only if requirements call for them; each needs `types` +
   (package + `publint`), `release` as appropriate.
 - Single source of truth for the version (package.json). No version in other files.
 
-# 3. DEMO APP (`./demo`)
+## 3. DEMO APP (`./demo`)
 
 ```bash
 pnpm dlx sv create demo --template minimal --types ts --install pnpm \
-  --add tailwindcss prettier eslint
+	--add tailwindcss prettier eslint
 cd demo
-pnpm dlx shadcn-svelte@latest init   # optional: only if the demo needs UI chrome; use --help for non-interactive flags
+pnpm dlx shadcn-svelte@latest init # optional: only if the demo needs UI chrome; use --help for non-interactive flags
 ```
 
 Make the library resolvable inside the demo for HMR, importing by the real
@@ -123,7 +123,7 @@ export default defineConfig({
 - Demo scripts: `dev`, `build`, `check`. Root `dev` may proxy to it
   (`pnpm --dir demo dev`).
 
-# 4. LIBRARY ENGINEERING RULES
+## 4. LIBRARY ENGINEERING RULES
 
 Svelte 5 only:
 
@@ -159,7 +159,7 @@ Svelte 5 only:
 - JSDoc, README examples, and implementation must agree. Every README snippet
   must compile (imports included).
 
-# 5. TESTING & VERIFICATION
+## 5. TESTING & VERIFICATION
 
 - Vitest unit tests for all logic; add component tests (`vitest-browser-svelte`)
   if behavior depends on the DOM. Tests live beside source as `*.test.ts` and are
@@ -172,7 +172,7 @@ Svelte 5 only:
 - Release verification: `pnpm pack`, install the tarball in a throwaway project,
   import from the package root, and confirm types resolve.
 
-# 6. REPO HYGIENE
+## 6. REPO HYGIENE
 
 - `README.md`: purpose, install, minimal example, full API table (props/types/
   defaults), styling/theming, SSR notes, a11y notes, browser support, contributing.
@@ -183,7 +183,7 @@ Svelte 5 only:
   demo build, on every PR. The release workflow publishes only if CI passes
   (`--provenance`). Never publish on push without tests.
 
-# 7. PROCESS
+## 7. PROCESS
 
 1. Inspect environment; run the `--help` checks; state assumptions (one line each).
 2. Scaffold library, then demo; confirm both run before writing features.
@@ -191,7 +191,7 @@ Svelte 5 only:
 4. Implement in small units, each with tests; wire into the demo as you go.
 5. Run the full verification list; fix everything; then write docs.
 
-# ACCEPTANCE CHECKLIST (fix silently before finishing)
+## ACCEPTANCE CHECKLIST (fix silently before finishing)
 
 - [ ] `exports`/`types` point to files that exist after `pnpm package`
 - [ ] Importing `{{PACKAGE_NAME}}` works in the demo and in a packed tarball
@@ -202,7 +202,7 @@ Svelte 5 only:
 - [ ] README snippets compile; JSDoc matches behavior; LICENSE present; version consistent
 - [ ] CI runs lint, check, test, package, publint, attw before publish
 
-# OUTPUT
+## OUTPUT
 
 Create all files. Finish with ≤10 lines: what was built, public API summary,
 commands to run, flag adaptations, and any `UNVERIFIED:` items.

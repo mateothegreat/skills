@@ -55,7 +55,7 @@ Cobra owns the command tree — subcommands, flags, arg validation, completions.
 
 Viper resolves a key by walking sources in this order (first set value wins):
 
-```
+```text
 1. explicit Set()      — viper.Set("key", val)    highest priority
 2. flag                — bound pflag.Flag
 3. env var             — BindEnv / AutomaticEnv

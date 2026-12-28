@@ -68,7 +68,7 @@ In Go 1.22+, `&item` is safe because each iteration has its own `item`. But taki
 
 A slice is a 3-word struct: `{pointer, length, capacity}`. Multiple slices can share the same backing array:
 
-```
+```text
 a := make([]int, 3, 5)
 ┌─────┬─────┬─────┐
 │ ptr │ len=3│cap=5│  ← slice header for a

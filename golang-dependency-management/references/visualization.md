@@ -8,7 +8,7 @@ go mod graph
 
 Output: each line contains two space-separated fields (module and its requirement) in `path@version` format:
 
-```
+```text
 example.com/main github.com/google/uuid@v1.6.0
 example.com/main golang.org/x/text@v0.3.7
 github.com/google/uuid@v1.6.0 golang.org/x/sys@v0.0.0-20210615035016

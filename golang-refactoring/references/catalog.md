@@ -27,7 +27,7 @@ Each entry below follows the same structure: **Motivation** (why the refactoring
 - **Go mechanics:** Select the statements to extract; the tool infers the parameter list from free variables and the return list from variables used after the extracted block. For a method, it additionally infers the receiver.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.extract.function file.go:#start,#end
 gopls codeaction -exec -kind=refactor.extract.method   file.go:#start,#end
 ```
@@ -43,7 +43,7 @@ Editor-integrated as "Extract function"/"Extract method" in the code actions men
 - **Go mechanics:** The call site is replaced with the callee's body, with real substitution rather than naive text-splicing: arguments that have side effects are hoisted into `var` temporaries instead of being duplicated wherever the parameter is used, implicit conversions at the call boundary are made explicit, and a callee body containing `defer` is wrapped in an immediately-invoked function literal so the deferred call still fires at the right point. Inline cannot cross a dynamic dispatch (interface method call, function value) or inline a generic function.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.inline.call file.go:#offset
 ```
 
@@ -56,7 +56,7 @@ gopls codeaction -exec -kind=refactor.inline.call file.go:#offset
 - **Go mechanics:** Extract Variable introduces a `:=` binding immediately above the first use; the `-all` variant rewrites every syntactic occurrence of the expression in scope to reference the new variable. Extract Constant does the same for a literal that deserves a name and compile-time immutability. Inline Variable is the reverse: substitute the variable's value at its use site(s) and remove the binding.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.extract.variable     file.go:#start,#end
 gopls codeaction -exec -kind=refactor.extract.variable-all file.go:#start,#end
 gopls codeaction -exec -kind=refactor.extract.constant     file.go:#start,#end
@@ -75,7 +75,7 @@ gopls codeaction -exec -kind=refactor.inline.variable      file.go:#offset
   - Two special cases are easy to get backwards: renaming the `p` in `package p` moves the entire package directory and rewrites every import path that referred to it; renaming a method's _receiver declaration_ (the `s` in `func (s *Store) Get(...)`) propagates to every method of that type, while renaming a single _use_ of a receiver variable inside one method body touches only that method.
 - **Tool:**
 
-```
+```text
 gopls rename file.go:#offset newName
 ```
 
@@ -95,7 +95,7 @@ Editor-integrated as "Rename Symbol" (F2 in most gopls-backed editors).
   - This keeps the migration mechanical and reviewable instead of a set of manual edits scattered across the tree.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.rewrite.removeUnusedParam file.go:#offset
 gopls codeaction -exec -kind=refactor.rewrite.moveParamLeft      file.go:#offset
 gopls codeaction -exec -kind=refactor.rewrite.moveParamRight     file.go:#offset
@@ -116,7 +116,7 @@ eg -t template.go -w ./...   # staged migration for adding/generalizing a parame
   - Splitting a large file into a new file _within the same package_ is a distinct, one-shot gopls action.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.extract.toNewFile file.go:#start,#end   # same-package file split
 ```
 
@@ -135,7 +135,7 @@ Cross-package moves are the manual type-alias/wrapper sequence above — there i
   - Merging has no dedicated tool: move the declarations into the target package and resolve whatever import cycle results with a consumer-side interface (see [structural.md](structural.md)) before falling back to a bigger restructuring.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=source.splitPackage file.go   # experimental; splitting only
 ```
 
@@ -150,7 +150,7 @@ gopls codeaction -exec -kind=source.splitPackage file.go   # experimental; split
 - **Go mechanics:** Each branch that isn't the primary path becomes an early `return`/`continue`/`break`, flattening the remaining logic to a single nesting level. gopls's invert-if action flips a single `if`/`else` in place and is a useful mechanical building block for this, but it operates on one condition at a time — turning a whole nested chain into guard clauses is a structural pass with the assistance of that action, not a single tool invocation.
 - **Tool:**
 
-```
+```text
 gopls codeaction -exec -kind=refactor.rewrite.invertIf file.go:#offset
 ```
 

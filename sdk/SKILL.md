@@ -16,6 +16,7 @@ description: >-
   answering from memory; the SDK surface evolves and this skill is the source of
   truth for the external packages.
 ---
+
 # Codex SDK
 
 The Codex SDK runs Codex agents programmatically. Two language variants share the same concepts:
@@ -337,7 +338,7 @@ if run.supports("conversation"):
 ## Auth, minimum viable
 
 ```bash
-export CURSOR_API_KEY="cursor_..."  # user API key or team service-account key
+export CURSOR_API_KEY="cursor_..." # user API key or team service-account key
 ```
 
 Both SDKs read `CURSOR_API_KEY` when no key is passed explicitly. User keys live at [Codex Dashboard → Integrations](https://cursor.com/dashboard/integrations); team service-account keys live in Team Settings → Service accounts. Team Admin API keys are not yet supported.

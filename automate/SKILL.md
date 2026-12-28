@@ -4,6 +4,7 @@ description: Use this skill to create Codex Automations.
 environments:
   - local
 ---
+
 # Create Automation (Interactive)
 
 Use this skill when the user explicitly wants to make, build, set up, or create a new **Codex Automation** — for example "create a Codex automation", "open the Automations editor with this draft", or "set up a scheduled Codex agent".

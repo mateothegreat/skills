@@ -30,7 +30,7 @@ Apply hexagonal architecture when a service interacts with multiple external sys
 
 ## Project Structure
 
-```
+```text
 order-service/
 ├── cmd/
 │   ├── server/

@@ -88,26 +88,26 @@ func basicAuth(username, password string) func(http.Handler) http.Handler {
 ```bash
 # CPU profiles SHOULD capture at least 30 seconds for meaningful data (30s default).
 # Ensure your HTTP server's request timeout exceeds the capture duration.
-curl http://localhost:6060/debug/pprof/profile?seconds=30 > cpu.prof
+curl http://localhost:6060/debug/pprof/profile?seconds=30 >cpu.prof
 
 # Heap snapshot
-curl http://localhost:6060/debug/pprof/heap > heap.prof
+curl http://localhost:6060/debug/pprof/heap >heap.prof
 
 # Goroutine dump (human-readable)
-curl http://localhost:6060/debug/pprof/goroutine?debug=2 > goroutines.txt
+curl http://localhost:6060/debug/pprof/goroutine?debug=2 >goroutines.txt
 
 # Goroutine profile (for pprof analysis)
-curl http://localhost:6060/debug/pprof/goroutine > goroutine.prof
+curl http://localhost:6060/debug/pprof/goroutine >goroutine.prof
 
 # Goroutine leak profile — generally available since Go 1.27 (no GOEXPERIMENT needed)
 curl http://localhost:6060/debug/pprof/goroutineleak?debug=2
 go tool pprof http://localhost:6060/debug/pprof/goroutineleak
 
 # Mutex contention
-curl http://localhost:6060/debug/pprof/mutex > mutex.prof
+curl http://localhost:6060/debug/pprof/mutex >mutex.prof
 
 # Block profile
-curl http://localhost:6060/debug/pprof/block > block.prof
+curl http://localhost:6060/debug/pprof/block >block.prof
 ```
 
 ## Analyzing and Interpreting Profiles
@@ -117,9 +117,9 @@ curl http://localhost:6060/debug/pprof/block > block.prof
 **Quick start:**
 
 ```bash
-go tool pprof cpu.prof          # interactive analysis
-go tool pprof -http=:8080 cpu.prof  # graphical flamegraph
-go tool pprof -base heap1.prof heap2.prof  # compare heap snapshots
+go tool pprof cpu.prof                    # interactive analysis
+go tool pprof -http=:8080 cpu.prof        # graphical flamegraph
+go tool pprof -base heap1.prof heap2.prof # compare heap snapshots
 ```
 
 ## Remote Profiling (Production)

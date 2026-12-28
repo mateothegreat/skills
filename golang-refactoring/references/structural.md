@@ -73,7 +73,7 @@ func (s *Store) Store(ctx context.Context, key string, val []byte) error { /* ..
 
 An `internal/` layout for strategy 3 looks like this — note that both `billing` and `shipping` can import `order/internal/model`, but nothing outside the `order` tree can:
 
-```
+```text
 order/
 ├── billing/
 │   └── billing.go        // imports order/internal/model
@@ -150,7 +150,7 @@ Go 1.24 extended type aliases to carry type parameters, so this same recipe appl
   - During the transition, the v2 implementation can be written as a thin wrapper over v1 (or vice versa, whichever side holds the canonical logic) to avoid maintaining two divergent copies of the same behavior.
 - **`retract` directives** mark an already-shipped defective version as unfit for use in `go.mod` — `go get` and `go list -m -u` surface the retraction to anyone who depends on it, without requiring the broken version to be deleted from the module proxy:
 
-```
+```text
 module example.com/mod
 
 go 1.24

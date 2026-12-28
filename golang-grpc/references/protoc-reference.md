@@ -17,7 +17,7 @@
 
 Organize proto files by domain with versioned directories. Always use `Request`/`Response` wrapper messages — bare types like `string` cannot have fields added later.
 
-```
+```text
 proto/
 ├── user/v1/
 │   ├── user.proto          # Messages
@@ -74,20 +74,20 @@ message ListUsersResponse {
 ```bash
 # Basic generation
 protoc --go_out=gen --go_opt=paths=source_relative \
-       --go-grpc_out=gen --go-grpc_opt=paths=source_relative \
-       proto/user/v1/*.proto
+	--go-grpc_out=gen --go-grpc_opt=paths=source_relative \
+	proto/user/v1/*.proto
 
 # With validation (using buf-validate)
 protoc --go_out=gen --go_opt=paths=source_relative \
-       --go-grpc_out=gen --go-grpc_opt=paths=source_relative \
-       --validate_out="lang=go:gen" \
-       proto/user/v1/*.proto
+	--go-grpc_out=gen --go-grpc_opt=paths=source_relative \
+	--validate_out="lang=go:gen" \
+	proto/user/v1/*.proto
 
 # Include external imports
 protoc -I proto -I third_party \
-       --go_out=gen --go_opt=paths=source_relative \
-       --go-grpc_out=gen --go-grpc_opt=paths=source_relative \
-       proto/user/v1/*.proto
+	--go_out=gen --go_opt=paths=source_relative \
+	--go-grpc_out=gen --go-grpc_opt=paths=source_relative \
+	proto/user/v1/*.proto
 ```
 
 ### Common `protoc` flags
@@ -134,11 +134,11 @@ breaking:
 ### Common `buf` commands
 
 ```bash
-buf generate              # Generate code from buf.gen.yaml
-buf lint                  # Lint proto files
-buf breaking --against '.git#branch=main'  # Check backward compatibility
-buf dep update            # Update dependencies
-buf build                 # Validate proto files compile
+buf generate                              # Generate code from buf.gen.yaml
+buf lint                                  # Lint proto files
+buf breaking --against '.git#branch=main' # Check backward compatibility
+buf dep update                            # Update dependencies
+buf build                                 # Validate proto files compile
 ```
 
 ## Generated Code Patterns

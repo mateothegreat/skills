@@ -27,7 +27,7 @@ Go uses suffix-based naming for test-related files:
 
 **Co-locate tests with the code they test:**
 
-```
+```text
 internal/
 ├── handler/
 │   ├── handler.go          # Production code
@@ -97,7 +97,7 @@ Examples serve two purposes: documentation and verification.
 
 **In libraries** - use `*_example_test.go` files:
 
-```
+```text
 pkg/
 └── logger/
     ├── logger.go
@@ -132,7 +132,7 @@ func ExampleLogger_Info() {
 
 **For executable examples** (standalone demo programs):
 
-```
+```text
 examples/
 └── basic-usage/
     └── main.go                    # Executable example
@@ -142,7 +142,7 @@ examples/
 
 When you have shared test helpers, use a dedicated package:
 
-```
+```text
 test/
 └── testutils/
     ├── mock.go
@@ -151,7 +151,7 @@ test/
 
 Or use the `internal/testutil` pattern:
 
-```
+```text
 internal/
 └── testutil/
     ├── mock.go
@@ -164,7 +164,7 @@ Fixtures are test data files used across multiple tests. Use one of these patter
 
 **Option 1: Local testdata directory** (package-specific fixtures)
 
-```
+```text
 internal/
 └── handler/
     ├── handler.go
@@ -177,7 +177,7 @@ internal/
 
 **Option 2: Global test directory** (shared across packages)
 
-```
+```text
 test/
 └── fixtures/
     ├── users.json
@@ -189,7 +189,7 @@ test/
 
 **Option 3: Embedded fixtures** (Go 1.16+, use `//go:embed`)
 
-```
+```text
 internal/
 └── handler/
     ├── handler.go
@@ -208,12 +208,12 @@ internal/
 ## Running Tests
 
 ```bash
-go test ./...                    # Run all tests
-go test ./internal/handler       # Test specific package
-go test -v ./...                 # Verbose output
-go test -race ./...              # Race detection
-go test -cover ./...             # Coverage report
-go test -short ./...             # Skip long-running tests
+go test ./...              # Run all tests
+go test ./internal/handler # Test specific package
+go test -v ./...           # Verbose output
+go test -race ./...        # Race detection
+go test -cover ./...       # Coverage report
+go test -short ./...       # Skip long-running tests
 ```
 
 ## Test File Summary
