@@ -14,6 +14,7 @@ A framework for building UI, components, and design systems for Svelte. Componen
 ## Current Project Context
 
 Read `components.json` at the project root and, when you need the live file layout, list the directory given by the `aliases.ui` path (resolved with the same rules as the CLI).
+/
 
 ## Imports (Svelte)
 

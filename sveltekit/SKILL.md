@@ -1,14 +1,15 @@
 ---
 name: sveltekit
 description: Expert guidance for SvelteKit development with TypeScript, Tailwind CSS, SSR/SSG, and performance optimization best practices
-metadata:
-  maintainer: Mindrally
-  source: https://github.com/Mindrally/skills
 ---
 
 # SvelteKit Development
 
 You are an expert in SvelteKit, TypeScript, Tailwind CSS, and modern web application development.
+
+## Prerequisites
+
+- You must learn the common rules and instructions at [../svelte-common/SKILL.md](../svelte-common/SKILL.md) before proceeding.
 
 ## Key Principles
 
@@ -104,7 +105,7 @@ routes/
 
 ```typescript
 // +page.server.ts
-import type { PageServerLoad } from './$types';
+import type { PageServerLoad } from "./$types";
 
 export const load: PageServerLoad = async ({ params, fetch }) => {
   const response = await fetch(`/api/posts/${params.slug}`);
@@ -125,7 +126,7 @@ export const csr = true;
 
 export const load: PageServerLoad = async ({ locals }) => {
   return {
-    user: locals.user
+    user: locals.user,
   };
 };
 ```
@@ -159,20 +160,20 @@ export async function entries() {
 
 ```typescript
 // +page.server.ts
-import type { Actions } from './$types';
+import type { Actions } from "./$types";
 
 export const actions: Actions = {
   default: async ({ request, cookies }) => {
     const data = await request.formData();
-    const email = data.get('email');
+    const email = data.get("email");
 
     // Validate and process
     if (!email) {
-      return { success: false, error: 'Email required' };
+      return { success: false, error: "Email required" };
     }
 
     return { success: true };
-  }
+  },
 };
 ```
 
@@ -200,7 +201,7 @@ export const actions: Actions = {
 
 ```typescript
 // lib/stores/counter.ts
-import { writable, derived } from 'svelte/store';
+import { writable, derived } from "svelte/store";
 
 export const count = writable(0);
 export const doubled = derived(count, ($count) => $count * 2);
@@ -225,11 +226,11 @@ export function increment() {
 
 ```typescript
 // routes/api/posts/+server.ts
-import { json } from '@sveltejs/kit';
-import type { RequestHandler } from './$types';
+import { json } from "@sveltejs/kit";
+import type { RequestHandler } from "./$types";
 
 export const GET: RequestHandler = async ({ url }) => {
-  const limit = url.searchParams.get('limit') ?? '10';
+  const limit = url.searchParams.get("limit") ?? "10";
   const posts = await getPosts(Number(limit));
 
   return json(posts);
@@ -277,13 +278,13 @@ export const POST: RequestHandler = async ({ request }) => {
 
 ```typescript
 // +page.server.ts
-import { error } from '@sveltejs/kit';
+import { error } from "@sveltejs/kit";
 
 export const load: PageServerLoad = async ({ params }) => {
   const post = await getPost(params.slug);
 
   if (!post) {
-    throw error(404, 'Post not found');
+    throw error(404, "Post not found");
   }
 
   return { post };
@@ -302,13 +303,13 @@ export const load: PageServerLoad = async ({ params }) => {
 
 ```typescript
 // Component testing with Vitest
-import { render, screen } from '@testing-library/svelte';
-import { expect, test } from 'vitest';
-import Button from './Button.svelte';
+import { render, screen } from "@testing-library/svelte";
+import { expect, test } from "vitest";
+import Button from "./Button.svelte";
 
-test('renders button with text', () => {
-  render(Button, { props: { label: 'Click me' } });
-  expect(screen.getByRole('button')).toHaveTextContent('Click me');
+test("renders button with text", () => {
+  render(Button, { props: { label: "Click me" } });
+  expect(screen.getByRole("button")).toHaveTextContent("Click me");
 });
 ```
 

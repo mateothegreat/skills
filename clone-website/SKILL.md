@@ -1,6 +1,12 @@
 ---
 name: clone-website
 description: /clone-website <url=$1> <framework(svelte|sveltekit)=$2> <output-path=$3> <additional-instructions=$4> - Rebuild existing web pages as working local SvelteKit 3 code (Svelte 5, Tailwind CSS v4, shadcn-svelte), matching real content, assets, responsive layout, and interactions. Use for website cloning, replication, reverse engineering, Framer sites, animated or scroll-driven pages, or "make this site in Svelte". Triggers include "clone this site", "rebuild this page", "replicate <url>", "/clone-website", and pasted screenshots with a URL to match.
+metadata:
+  args:
+    - $1: URL of the site to clone
+    - $2: framework (svelte or sveltekit)
+    - $3: output path
+    - $4: additional instructions
 ---
 
 # Clone a website (SvelteKit 3 + Tailwind v4)
